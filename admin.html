@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#07111f" />
+  <title>অ্যাডমিন ড্যাশবোর্ড | Sharee Niketan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face{font-family:"Bebas Neue";src:url("fonts/BebasNeue-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+    :root{font-family:"Lato","Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;color:#14243a;background:#f2f6fb}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f2f6fb}
+    h1,h2,h3,h4,h5,h6{font-family:"Bebas Neue","Hind Siliguri",sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    [hidden]{display:none!important}
+    .login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#fffaf2 0,transparent 36%),linear-gradient(135deg,#f6efe4,#ead8c2)}
+    .login-card{position:relative;width:min(460px,100%);background:#fffdf9;border:1px solid #e8dccb;border-radius:22px;padding:34px;box-shadow:0 24px 70px #4c34211f}
+    .login-card::before{content:"";position:absolute;top:0;left:34px;right:34px;height:3px;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#6d0f2b,#d6b66f)}
+    .login-brand{display:flex;align-items:center;gap:12px;margin:2px 0 28px}
+    .login-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#6d0f2b;color:#f0d992;font-family:"Bebas Neue","Hind Siliguri",sans-serif;font-size:1.5rem;letter-spacing:.06em}
+    .login-brand strong{display:block;color:#33251c;font-size:.92rem;letter-spacing:.16em}
+    .login-brand small{display:block;margin-top:3px;color:#917b62;font-size:.68rem;letter-spacing:.2em}
+    .login-eyebrow{margin:0 0 4px;color:#9a774e;font-size:.7rem;font-weight:800;letter-spacing:.18em}
+    .login-card h1{font-size:2rem;margin:0;color:#33251c}
+    .subtle{color:#766b5f;font-size:.92rem;margin:6px 0 20px}
+    .field{display:grid;gap:5px;margin:12px 0}
+    .field label{font-size:.9rem;font-weight:600;color:#334155}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #cfdae7;border-radius:10px;padding:10px 12px;background:#fff;color:#14243a;min-width:0}
+    .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #e7d6b9;border-color:#8f6540}
+    .fixed-email{padding:11px 12px;background:#f8f3eb;border:1px solid #e7ddcf;border-radius:10px;font-weight:700;color:#493827}
+    .password-control{position:relative}
+    .password-control input{padding-right:70px}
+    .password-toggle{position:absolute;top:50%;right:9px;transform:translateY(-50%);padding:5px 8px;border:0;border-radius:7px;background:transparent;color:#755738;font-size:.78rem;font-weight:700}
+    .password-toggle:hover{background:#f3eadc}
+    .btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700}
+    .btn.primary{background:#6d0f2b;color:#fff}
+    .btn.primary:hover{background:#4f0a1f}
+    .btn.secondary{background:#f1e8dc;color:#493827}
+    .btn.danger{background:#fee2e2;color:#991b1b}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .full{width:100%;margin-top:8px}
+    .error{color:#b42318;min-height:1.35em;font-size:.9rem;margin:10px 0 0}
+    .login-note{margin-top:16px;padding:11px 12px;border-radius:10px;background:#f8f3eb;color:#766b5f;font-size:.82rem;line-height:1.55}
+    .login-back{display:inline-block;margin-top:15px;color:#755738;font-size:.84rem;font-weight:700}
+    .login-back:hover{color:#6d0f2b}
+    .app-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#07111f;color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #07111f24}
+    .brand{font-weight:700;font-size:1.12rem;display:flex;gap:10px;align-items:center}
+    .brand-mark{width:34px;height:34px;border-radius:10px;background:#0878d1;display:grid;place-items:center}
+    .header-right{display:flex;align-items:center;gap:12px}
+    .header-right small{color:#cbd5e1}
+    .layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 68px)}
+    .sidebar{background:#0d1b2c;padding:20px 12px;display:flex;flex-direction:column;gap:7px}
+    .nav-btn{width:100%;text-align:left;background:transparent;color:#bdcadd;border:0;border-radius:10px;padding:11px 13px;font-weight:600}
+    .nav-btn:hover,.nav-btn.active{background:#15375d;color:#fff}
+    .nav-btn.active{box-shadow:inset 3px 0 #28a4ff}
+    main{padding:26px;min-width:0}
+    .page-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+    .page-title h1{font-size:1.7rem;line-height:1.2;margin:0;color:#0b1b2e}
+    .page-title p{margin:4px 0 0;color:#64748b}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+    .stat,.panel{background:#fff;border:1px solid #e1eaf3;border-radius:15px;box-shadow:0 8px 26px #0f27420b}
+    .stat{padding:18px}
+    .stat small{color:#64748b;display:block}
+    .stat b{display:block;font-size:1.7rem;color:#10243a;line-height:1.3}
+    .panel{padding:18px;margin:0 0 16px}
+    .panel h2{font-size:1.1rem;margin:0 0 12px;color:#123052}
+    .trend-list{display:grid;gap:9px}
+    .trend-row{display:flex;align-items:center;gap:12px;padding:9px;background:#f5f9fd;border-radius:10px}
+    .trend-row img{width:46px;height:56px;object-fit:cover;border-radius:7px;background:#e5edf5}
+    .trend-row span{flex:1}
+    .trend-row b{display:block}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+    .toolbar input{flex:1;min-width:190px}
+    .toolbar input,.product input,.product select,.product textarea,.settings-grid input,.settings-grid select,.settings-grid textarea{border:1px solid #cfdae7;border-radius:9px;padding:8px 10px;background:#fff;color:#14243a;width:100%;min-width:0}
+    .product{display:grid;grid-template-columns:125px minmax(0,1fr);gap:14px;padding:14px;margin-bottom:13px;border:1px solid #dfe8f1;border-radius:14px;background:#fff}
+    .product-media img{width:125px;height:145px;object-fit:cover;background:#edf2f7;border-radius:10px}
+    .product-media input{font-size:.8rem;margin-top:8px;width:100%}
+    .product-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+    .product-fields label,.settings-grid label{font-size:.8rem;color:#64748b;display:block;margin-bottom:3px}
+    .span-2{grid-column:span 2}
+    .span-all{grid-column:1/-1}
+    .check-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .check-row label{display:flex;align-items:center;gap:5px;color:#334155}
+    .check-row input{width:auto}
+    .off-tag{background:#dbeafe;color:#075985;border-radius:30px;padding:2px 8px;font-size:.75rem;font-weight:700}
+    .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .reviews{display:grid;gap:12px}
+    .review{border:1px solid #dfe8f1;border-radius:12px;padding:14px;background:#fff}
+    .review-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .review-stars{color:#0878d1;letter-spacing:2px}
+    .review p{margin:8px 0;color:#334155;white-space:pre-wrap}
+    .review small{color:#64748b}
+    .empty{color:#64748b;text-align:center;padding:32px 10px}
+    .sticky-actions{position:sticky;bottom:0;background:#f2f6fbeb;backdrop-filter:blur(10px);padding:12px 0 2px;display:flex;justify-content:flex-end;gap:9px}
+    #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#07111f;color:#fff;padding:11px 18px;border-radius:12px;z-index:10;max-width:90vw;transition:.2s}
+    #toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:68px;z-index:4;flex-direction:row;overflow:auto;padding:8px}.nav-btn{white-space:nowrap;width:auto}.nav-btn.active{box-shadow:inset 0 -3px #28a4ff}.stats{grid-template-columns:repeat(2,1fr)}main{padding:18px}}
+    @media(max-width:580px){.app-header{padding:0 13px}.header-right small{display:none}.layout{min-height:calc(100vh - 68px)}main{padding:14px}.product{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:10px}.product-media img{width:88px;height:110px}.product-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.span-2{grid-column:1/-1}.stats{gap:9px}.stat{padding:13px}.stat b{font-size:1.4rem}.login-card{padding:24px}}
+  </style>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">
+        <span class="login-mark" aria-hidden="true">SN</span>
+        <span><strong>SHAREE NIKETAN</strong><small>STORE ADMIN</small></span>
+      </div>
+      <p class="login-eyebrow">SECURE ACCESS</p>
+      <h1 id="loginTitle">Admin Login</h1>
+      <p class="subtle">Sign in to manage products, photos, pricing and store content.</p>
+      <div class="field"><label for="adminEmail">Admin email</label><div class="fixed-email" id="adminEmail">admin@gmail.com</div></div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-control">
+          <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="loginHelp" required />
+          <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn primary full" id="loginButton" type="submit">Log in to dashboard</button>
+      <p class="error" id="loginError" role="alert" aria-live="assertive"></p>
+      <p class="login-note" id="loginHelp">Admin access only. Customers can browse and order without signing in.</p>
+      <a class="login-back" href="index.html">← Back to storefront</a>
+    </form>
+  </section>
+
+  <div id="adminApp" hidden>
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark">SN</span> Sharee Niketan Admin</div>
+      <div class="header-right"><small>admin@gmail.com</small><button class="btn secondary" id="logout">লগআউট</button></div>
+    </header>
+    <div class="layout">
+      <nav class="sidebar" aria-label="অ্যাডমিন মেনু">
+        <button class="nav-btn active" data-page="overview">ড্যাশবোর্ড</button>
+        <button class="nav-btn" data-page="products">পণ্য ও দাম</button>
+        <button class="nav-btn" data-page="reviews">কাস্টমার রিভিউ</button>
+        <button class="nav-btn" data-page="settings">দোকান ও অফার</button>
+      </nav>
+      <main>
+        <section class="page" id="page-overview">
+          <div class="page-title"><div><h1>ড্যাশবোর্ড</h1><p>দোকানের পণ্য, দাম ও ট্রেন্ডিং এক জায়গায় পরিচালনা করুন।</p></div><button class="btn secondary" id="refresh">ডেটা রিফ্রেশ</button></div>
+          <div class="stats">
+            <div class="stat"><small>মোট পণ্য</small><b id="totalProducts">0</b></div>
+            <div class="stat"><small>শাড়ি</small><b id="sareeCount">0</b></div>
+            <div class="stat"><small>চুড়ি</small><b id="bangleCount">0</b></div>
+            <div class="stat"><small>ট্রেন্ডিং</small><b id="trendingCount">0</b></div>
+          </div>
+          <div class="panel"><h2>ট্রেন্ডিং পণ্য</h2><div class="trend-list" id="trendList"></div></div>
+          <div class="panel"><h2>দ্রুত ব্যবস্থাপনা</h2><p class="subtle" style="margin:0">পণ্য যোগ, দাম/স্টক পরিবর্তন বা ছবির জন্য “পণ্য ও দাম” খুলুন। সংরক্ষণ করলে GitHub-এ পরিবর্তন প্রকাশ হবে।</p></div>
+        </section>
+
+        <section class="page" id="page-products" hidden>
+          <div class="page-title"><div><h1>পণ্য ও দাম</h1><p>বর্তমান দাম একটিই; ছাড় দিতে চাইলে আগের দাম ঐচ্ছিকভাবে দিন।</p></div></div>
+          <div class="toolbar"><input id="productSearch" type="search" placeholder="পণ্য খুঁজুন..." /><button class="btn secondary" id="addProduct">+ নতুন পণ্য</button></div>
+          <div id="productList"></div>
+          <div class="sticky-actions"><button class="btn secondary" id="download">JSON ডাউনলোড</button><button class="btn primary" id="publish">সেভ ও GitHub-এ প্রকাশ</button></div>
+        </section>
+
+        <section class="page" id="page-reviews" hidden>
+          <div class="page-title"><div><h1>কাস্টমার রিভিউ</h1><p>রিভিউ ডেটা GitHub-এর reviews.json থেকে দেখানো হয়।</p></div><button class="btn secondary" id="refreshReviews">রিভিউ রিফ্রেশ</button></div>
+          <div class="panel"><div id="reviewList" class="reviews"><p class="empty">রিভিউ লোড হচ্ছে…</p></div></div>
+        </section>
+
+        <section class="page" id="page-settings" hidden>
+          <div class="page-title"><div><h1>দোকান ও অফার</h1><p>এই পরিবর্তনগুলোও পণ্য সংরক্ষণের সঙ্গে GitHub-এ যাবে।</p></div></div>
+          <div class="panel"><h2>দোকানের সেটিংস</h2><div class="settings-grid" id="settingsForm"></div></div>
+          <div class="panel"><h2>অফার / সেল</h2><div class="settings-grid" id="offerForm"></div><div class="field"><label>স্ক্রলিং অফার লাইন (বাংলা, প্রতি লাইনে একটি)</label><textarea id="ticker" rows="4"></textarea></div><div class="field"><label>Scrolling offer lines (English, one per line)</label><textarea id="tickerEn" rows="4"></textarea></div></div>
+          <div class="sticky-actions"><button class="btn primary" id="publishSettings">সেভ ও GitHub-এ প্রকাশ</button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => [...document.querySelectorAll(selector)];
+      const EMAIL = 'admin@gmail.com';
+      try {
+        ['owner', 'repo', 'branch', 'token'].forEach(key => localStorage.removeItem(`sn_${key}`));
+      } catch (error) {
+        console.error('পুরনো browser storage থেকে GitHub credential মুছতে পারিনি।', error);
+      }
+      const SET = {
+        shopName: 'দোকানের নাম', tagline: 'ট্যাগলাইন (বাংলা)', taglineEn: 'Tagline (English)',
+        announcement: 'ঘোষণা (বাংলা)', announcementEn: 'Announcement (English)',
+        facebook: 'Facebook লিংক', whatsapp: 'WhatsApp নম্বর (880 সহ)',
+        bkash: 'bKash নম্বর', nagad: 'Nagad নম্বর',
+        deliveryInsideDhaka: 'ডেলিভারি (ঢাকার ভিতরে)', deliveryOutsideDhaka: 'ডেলিভারি (ঢাকার বাইরে)',
+        freeDeliveryAbove: 'ফ্রি ডেলিভারি (এর বেশি অর্ডারে, ০=বন্ধ)',
+        orderWebhook: 'Google Sheet webhook URL (ঐচ্ছিক)'
+      };
+      const OFF = {
+        enabled: 'সেল চালু?',         title: 'সেলের শিরোনাম (বাংলা)', titleEn: 'Sale title (English)',
+        subtitle: 'সেলের বর্ণনা (বাংলা)', subtitleEn: 'Sale description (English)',
+        endDate: 'শেষ তারিখ', couponCode: 'কুপন কোড', couponPercent: 'কুপন ছাড় (%)'
+      };
+      let data = { settings: {}, offer: {}, products: [] };
+      let reviews = [];
+      let toastTimer;
+
+      const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+      const notify = message => {
+        const el = $('#toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+      };
+      async function request(url, options = {}) {
+        const response = await fetch(url, {
+          credentials: 'same-origin',
+          ...options,
+          headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers }
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const error = new Error(result.error || `অনুরোধ ব্যর্থ (${response.status})`);
+          error.status = response.status;
+          throw error;
+        }
+        return result;
+      }
+      function showApp() {
+        $('#loginScreen').hidden = true;
+        $('#adminApp').hidden = false;
+      }
+      function showLogin(message = '') {
+        $('#adminApp').hidden = true;
+        $('#loginScreen').hidden = false;
+        $('#loginError').textContent = message;
+      }
+
+      async function start() {
+        try {
+          await request('/api/admin/session');
+        } catch (error) {
+          const message = error.status === 401 ? ''
+            : error.status === 404 ? 'এই preview-তে Admin API নেই। Vercel-এ deploy করুন বা `vercel dev` দিয়ে চালান।'
+              : error.message;
+          showLogin(message);
+          return;
+        }
+        showApp();
+        try {
+          await loadData();
+        } catch (error) {
+          notify(error.message);
+        }
+      }
+
+      async function loadData() {
+        data = await request('/api/admin/products');
+        data.settings = data.settings || {};
+        data.offer = data.offer || {};
+        data.products = Array.isArray(data.products) ? data.products : [];
+        render();
+        await loadReviews(false);
+      }
+
+      async function loadReviews(showMessage = true) {
+        try {
+          const result = await request('/api/admin/reviews');
+          reviews = result.reviews;
+          renderReviews();
+          if (showMessage) notify('রিভিউ রিফ্রেশ হয়েছে');
+        } catch (error) {
+          $('#reviewList').innerHTML = `<p class="empty">${esc(error.message)}</p>`;
+          if (showMessage) notify(error.message);
+        }
+      }
+
+      async function saveProducts(showMessage = true) {
+        const button = $('#publish');
+        button.disabled = true;
+        try {
+          await request('/api/admin/products', { method: 'PUT', body: JSON.stringify(data) });
+          if (showMessage) notify('GitHub-এ সেভ হয়েছে; Vercel সাইট আপডেট করবে।');
+          render();
+          return { saved: true };
+        } catch (error) {
+          if (showMessage) notify(error.message);
+          return { saved: false, error: error.message };
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      function productMarkup(product, index) {
+        const tags = Array.isArray(product.tags) ? product.tags : [];
+        const imageList = Array.isArray(product.images) && product.images.length
+          ? product.images
+          : product.image ? [product.image] : [];
+        const discount = product.oldPrice > product.price
+          ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+        return `<article class="product">
+          <div class="product-media">
+            <img src="${esc(product.image || '')}" alt="${esc(product.name)}" onerror="this.style.opacity='.25'">
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="${index}" aria-label="ছবি আপলোড">
+          </div>
+          <div class="product-fields">
+            <div class="span-2"><label>পণ্যের নাম (বাংলা) ${discount ? `<span class="off-tag">${discount}% ছাড়</span>` : ''}</label><input data-index="${index}" data-key="name" value="${esc(product.name)}"></div>
+            <div class="span-2"><label>Product name (English)</label><input data-index="${index}" data-key="nameEn" value="${esc(product.nameEn || '')}"></div>
+            <div><label>বর্তমান দাম (৳)</label><input type="number" min="0" data-index="${index}" data-key="price" value="${Number(product.price) || 0}"></div>
+            <div><label>আগের দাম (ঐচ্ছিক)</label><input type="number" min="0" data-index="${index}" data-key="oldPrice" value="${Number(product.oldPrice) || 0}"></div>
+            <div><label>স্টক</label><input type="number" min="0" data-index="${index}" data-key="stock" value="${Number(product.stock) || 0}"></div>
+            <div><label>ক্যাটাগরি</label><select data-index="${index}" data-key="category"><option value="saree" ${product.category === 'saree' ? 'selected' : ''}>শাড়ি</option><option value="bangle" ${product.category === 'bangle' ? 'selected' : ''}>চুড়ি</option></select></div>
+            <div class="span-all"><label>ছবির পথ (কমা দিয়ে আলাদা)</label><input data-index="${index}" data-key="images" value="${esc(imageList.join(', '))}"></div>
+            <div class="span-2"><label>বর্ণনা (বাংলা)</label><textarea rows="2" data-index="${index}" data-key="desc">${esc(product.desc || '')}</textarea></div>
+            <div class="span-2"><label>Description (English)</label><textarea rows="2" data-index="${index}" data-key="descEn">${esc(product.descEn || '')}</textarea></div>
+            <div class="span-all check-row">
+              <label><input type="checkbox" data-index="${index}" data-tag="new" ${tags.includes('new') ? 'checked' : ''}> নতুন</label>
+              <label><input type="checkbox" data-index="${index}" data-tag="trending" ${tags.includes('trending') ? 'checked' : ''}> ট্রেন্ডিং</label>
+              <label><input type="checkbox" data-index="${index}" data-tag="featured" ${tags.includes('featured') ? 'checked' : ''}> ফিচার্ড</label>
+              <button class="btn danger" data-delete="${index}" style="margin-left:auto">মুছুন</button>
+            </div>
+          </div>
+        </article>`;
+      }
+
+      function renderProducts() {
+        const query = $('#productSearch').value.trim().toLowerCase();
+        const products = data.products.map((product, index) => ({ product, index })).filter(({ product }) =>
+          !query || `${product.name || ''} ${product.desc || ''}`.toLowerCase().includes(query));
+        $('#productList').innerHTML = products.length
+          ? products.map(({ product, index }) => productMarkup(product, index)).join('')
+          : '<p class="empty">কোনো পণ্য পাওয়া যায়নি।</p>';
+      }
+
+      function renderSettings() {
+        $('#settingsForm').innerHTML = Object.entries(SET).map(([key, label]) => {
+          const numeric = ['deliveryInsideDhaka', 'deliveryOutsideDhaka', 'freeDeliveryAbove'].includes(key);
+          return `<div class="field"><label>${label}</label><input data-setting="${key}" ${numeric ? 'type="number" min="0"' : ''} value="${esc(data.settings[key] ?? '')}"></div>`;
+        }).join('');
+        $('#offerForm').innerHTML = Object.entries(OFF).map(([key, label]) => {
+          if (key === 'enabled') return `<div class="field"><label>${label}</label><select data-offer="${key}"><option value="true" ${data.offer.enabled !== false ? 'selected' : ''}>চালু</option><option value="false" ${data.offer.enabled === false ? 'selected' : ''}>বন্ধ</option></select></div>`;
+          return `<div class="field"><label>${label}</label><input data-offer="${key}" value="${esc(data.offer[key] ?? '')}"></div>`;
+        }).join('');
+        $('#ticker').value = Array.isArray(data.offer.ticker) ? data.offer.ticker.join('\n') : '';
+        $('#tickerEn').value = Array.isArray(data.offer.tickerEn) ? data.offer.tickerEn.join('\n') : '';
+      }
+
+      function renderDashboard() {
+        const products = data.products;
+        const trending = products.filter(product => (product.tags || []).includes('trending'));
+        $('#totalProducts').textContent = products.length;
+        $('#sareeCount').textContent = products.filter(product => product.category === 'saree').length;
+        $('#bangleCount').textContent = products.filter(product => product.category === 'bangle').length;
+        $('#trendingCount').textContent = trending.length;
+        $('#trendList').innerHTML = trending.length
+          ? trending.map(product => `<div class="trend-row"><img src="${esc(product.image || '')}" alt="" onerror="this.style.opacity='.25'"><span><b>${esc(product.name)}</b><small>৳${Number(product.price || 0).toLocaleString('bn-BD')} · স্টক ${Number(product.stock || 0)}</small></span></div>`).join('')
+          : '<p class="empty">কোনো পণ্য ট্রেন্ডিং হিসেবে চিহ্নিত নেই। পণ্য সম্পাদনা থেকে ট্রেন্ডিং চালু করুন।</p>';
+      }
+
+      function renderReviews() {
+        $('#reviewList').innerHTML = reviews.length
+          ? reviews.map(review => {
+            const name = review.customerName || review.name || 'কাস্টমার';
+            const text = review.message || review.comment || review.text || '';
+            const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+            const date = review.createdAt || review.date || '';
+            const product = review.productName || review.productId || '';
+            return `<article class="review">
+              <div class="review-head"><b>${esc(name)}</b><span class="review-stars" aria-label="${rating} out of 5">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</span></div>
+              <p>${esc(text)}</p>
+              <small>${esc(product)}${date ? ` · ${esc(date)}` : ''}</small>
+            </article>`;
+          }).join('')
+          : '<p class="empty">এখনো reviews.json-এ কোনো রিভিউ নেই। কাস্টমারদের লগইন বা সাবমিশন ফর্ম এই সেটআপে চালু নেই।</p>';
+      }
+
+      function render() {
+        renderProducts();
+        renderSettings();
+        renderDashboard();
+        renderReviews();
+      }
+
+      function setPage(name) {
+        $$('.page').forEach(page => { page.hidden = page.id !== `page-${name}`; });
+        $$('.nav-btn').forEach(button => button.classList.toggle('active', button.dataset.page === name));
+      }
+
+      async function compressImage(file) {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('ছবি প্রক্রিয়া করা যাচ্ছে না।');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const toJpeg = quality => new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        let blob = await toJpeg(0.86);
+        if (blob && blob.size > 2.8 * 1024 * 1024) blob = await toJpeg(0.7);
+        if (!blob || blob.size > 2.8 * 1024 * 1024) throw new Error('ছবির আকার ২.৮ MB-এর কমে নামানো যায়নি।');
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('ছবিটি পড়া যায়নি।'));
+          reader.readAsDataURL(blob);
+        });
+        return { contentType: 'image/jpeg', imageData: String(dataUrl).split(',')[1] };
+      }
+
+      async function uploadImages(input) {
+        const index = Number(input.dataset.upload);
+        const product = data.products[index];
+        if (!product || !input.files.length) return;
+        input.disabled = true;
+        const paths = [];
+        let uploadError;
+        try {
+          for (const file of input.files) {
+            if (!file.type.startsWith('image/')) throw new Error('শুধু ছবি নির্বাচন করুন।');
+            const image = await compressImage(file);
+            const result = await request('/api/admin/upload', { method: 'POST', body: JSON.stringify(image) });
+            paths.push(result.path);
+          }
+        } catch (error) {
+          uploadError = error;
+        }
+        try {
+          if (!paths.length) {
+            if (uploadError) notify(uploadError.message);
+            return;
+          }
+          const current = Array.isArray(product.images) && product.images.length
+            ? product.images : product.image ? [product.image] : [];
+          product.images = [...new Set([...current, ...paths])];
+          product.image = product.images[0];
+          const result = await saveProducts(false);
+          if (!result.saved) {
+            notify(`ছবি GitHub-এ আপলোড হয়েছে, কিন্তু পণ্যের তথ্য সেভ হয়নি: ${result.error}`);
+            return;
+          }
+          if (uploadError) {
+            notify(`${paths.length}টি ছবি সেভ হয়েছে; বাকি ছবি আপলোড হয়নি: ${uploadError.message}`);
+            return;
+          }
+          notify(`${paths.length}টি ছবি GitHub-এ আপলোড ও পণ্যে সংযুক্ত হয়েছে।`);
+        } catch (error) {
+          notify(error.message);
+        } finally {
+          input.disabled = false;
+          input.value = '';
+        }
+      }
+
+      $('#togglePassword').addEventListener('click', () => {
+        const password = $('#password');
+        const isVisible = password.type === 'text';
+        password.type = isVisible ? 'password' : 'text';
+        $('#togglePassword').textContent = isVisible ? 'Show' : 'Hide';
+        $('#togglePassword').setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        $('#togglePassword').setAttribute('aria-pressed', String(!isVisible));
+      });
+
+      $('#loginForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = $('#loginButton');
+        button.disabled = true;
+        $('#loginError').textContent = '';
+        try {
+          await request('/api/admin/login', {
+            method: 'POST',
+            body: JSON.stringify({ email: EMAIL, password: $('#password').value })
+          });
+          $('#password').value = '';
+          $('#password').type = 'password';
+          $('#togglePassword').textContent = 'Show';
+          $('#togglePassword').setAttribute('aria-label', 'Show password');
+          $('#togglePassword').setAttribute('aria-pressed', 'false');
+          showApp();
+          try {
+            await loadData();
+          } catch (error) {
+            notify(error.message);
+          }
+        } catch (error) {
+          $('#loginError').textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      $('#logout').addEventListener('click', async () => {
+        try {
+          await request('/api/admin/logout', { method: 'POST', body: '{}' });
+          showLogin();
+        } catch (error) {
+          notify(error.message);
+        }
+      });
+      $('#refresh').addEventListener('click', () => loadData().catch(error => notify(error.message)));
+      $('#refreshReviews').addEventListener('click', () => loadReviews());
+      $('#publish').addEventListener('click', saveProducts);
+      $('#publishSettings').addEventListener('click', saveProducts);
+      $('#download').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+        link.download = 'products.json';
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+      $('#addProduct').addEventListener('click', () => {
+        data.products.unshift({ id: `p-${Date.now()}`, name: 'নতুন পণ্য', nameEn: '', category: 'saree', price: 0, oldPrice: 0, stock: 1, image: '', images: [], tags: ['new'], desc: '', descEn: '' });
+        render();
+        $('#productList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      $('#productSearch').addEventListener('input', renderProducts);
+      $$('.nav-btn').forEach(button => button.addEventListener('click', () => setPage(button.dataset.page)));
+
+      document.addEventListener('input', event => {
+        const target = event.target;
+        if (target.dataset.index !== undefined && target.dataset.key) {
+          const product = data.products[Number(target.dataset.index)];
+          if (!product) return;
+          const key = target.dataset.key;
+          if (key === 'images') {
+            product.images = target.value.split(',').map(path => path.trim()).filter(Boolean);
+            if (product.images[0]) product.image = product.images[0];
+          } else if (['price', 'oldPrice', 'stock'].includes(key)) {
+            product[key] = Number(target.value);
+          } else {
+            product[key] = target.value;
+          }
+          return;
+        }
+        if (target.dataset.setting) {
+          const key = target.dataset.setting;
+          data.settings[key] = ['deliveryInsideDhaka', 'deliveryOutsideDhaka', 'freeDeliveryAbove'].includes(key)
+            ? Number(target.value) : target.value;
+          return;
+        }
+        if (target.dataset.offer) {
+          const key = target.dataset.offer;
+          data.offer[key] = key === 'couponPercent' ? Number(target.value) : target.value;
+          return;
+        }
+        if (target.id === 'ticker') data.offer.ticker = target.value.split('\n').map(line => line.trim()).filter(Boolean);
+        if (target.id === 'tickerEn') data.offer.tickerEn = target.value.split('\n').map(line => line.trim()).filter(Boolean);
+      });
+
+      document.addEventListener('change', event => {
+        const target = event.target;
+        if (target.dataset.upload !== undefined) {
+          uploadImages(target);
+          return;
+        }
+        if (target.dataset.index !== undefined && target.dataset.key) {
+          const product = data.products[Number(target.dataset.index)];
+          if (product) {
+            const key = target.dataset.key;
+            if (key === 'images') {
+              product.images = target.value.split(',').map(path => path.trim()).filter(Boolean);
+              if (product.images[0]) product.image = product.images[0];
+            } else {
+              product[key] = ['price', 'oldPrice', 'stock'].includes(key) ? Number(target.value) : target.value;
+            }
+            render();
+          }
+          return;
+        }
+        if (target.dataset.tag) {
+          const product = data.products[Number(target.dataset.index)];
+          if (!product) return;
+          product.tags = Array.isArray(product.tags) ? product.tags.filter(tag => tag !== target.dataset.tag) : [];
+          if (target.checked) product.tags.push(target.dataset.tag);
+          render();
+          return;
+        }
+        if (target.dataset.offer === 'enabled') {
+          data.offer.enabled = target.value === 'true';
+        }
+      });
+
+      document.addEventListener('click', event => {
+        const button = event.target.closest('[data-delete]');
+        if (!button) return;
+        const index = Number(button.dataset.delete);
+        if (confirm('এই পণ্যটি মুছে ফেলবেন?')) {
+          data.products.splice(index, 1);
+          render();
+        }
+      });
+
+      start();
+    })();
+  </script>
+</body>
+</html>

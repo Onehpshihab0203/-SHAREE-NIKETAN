@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sharee Niketan | শাড়ি ও সিল্ক থ্রেড চুড়ি</title>
+  <meta name="description" content="Sharee Niketan - অরগানজা শাড়ি ও হাতে তৈরি সিল্ক থ্রেড চুড়ির কালেকশন। অনলাইনে অর্ডার করুন, সারাদেশে ডেলিভারি।" />
+  <meta property="og:title" content="Sharee Niketan" />
+  <meta property="og:description" content="শাড়ি ও হাতে তৈরি সিল্ক থ্রেড চুড়ির কালেকশন" />
+  <meta property="og:image" content="images/saree-1.jpg" />
+  <meta name="theme-color" content="#6d0f2b" />
+  <link rel="icon" href="images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <img class="loader-logo" src="images/logo.jpg" alt="Sharee Niketan" />
+      <p class="loader-sub" data-i18n="loader.tagline">আপনার সৌন্দর্যের ঠিকানা</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+  <div id="progress"></div>
+
+  <!-- Offer ticker -->
+  <div class="ticker" id="ticker" hidden><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="brand"><img src="images/logo.jpg" alt="" /><span id="brandName">Sharee Niketan</span></a>
+    <nav class="menu" id="menu">
+      <a href="#home" data-i18n="nav.home">হোম</a>
+      <a href="#showcase" data-i18n="nav.showcase">শোকেস</a>
+      <a href="#offer" id="menuOffer" data-i18n="nav.offer">অফার</a>
+      <a href="#shop" data-i18n="nav.collection">কালেকশন</a>
+      <a href="#how" data-i18n="nav.how">কিভাবে অর্ডার</a>
+      <a href="#contact" data-i18n="nav.contact">যোগাযোগ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-search" id="navSearch" type="button" aria-label="পণ্য খুঁজুন" data-i18n-aria="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+      <button class="icon-btn" id="openWish" aria-label="পছন্দের তালিকা" data-i18n-aria="wish"><span data-i18n="wish">পছন্দের তালিকা</span><span class="count" id="wishCount">0</span></button>
+      <button class="cart-btn" id="openCart" aria-label="কার্ট" data-i18n-aria="cart"><span data-i18n="cart">কার্ট</span><span id="cartCount">0</span></button>
+      <button class="account-btn" id="openAccount" type="button" aria-label="Customer account"><span id="accountBtnLabel" data-i18n="account.login">লগইন</span></button>
+      <button class="lang-btn" id="languageToggle" type="button" aria-label="Switch language">English</button>
+      <button class="burger" id="burger" aria-label="মেনু" data-i18n-aria="menu">☰</button>
+    </div>
+  </header>
+
+  <section class="top-carousel" id="topCarousel">
+    <div class="top-track" id="topTrack">
+      <div class="top-slide" id="heroSlide">
+  <!-- HERO -->
+  <section class="hero-wrap"><div class="hero" id="home">
+    <div class="petals" id="petals"></div>
+    <div class="campaign-brand">
+      <span class="campaign-mark" aria-hidden="true"></span>
+      <strong>SHAREE NIKETAN</strong>
+      <small>TIMELESS TRADITION · MODERN ELEGANCE</small>
+    </div>
+    <div class="hero-bg-word" aria-hidden="true">SHAREE</div>
+    <div class="hero-art reveal" role="group" aria-label="Sharee Niketan saree collection">
+      <figure class="hero-photo hero-photo--side"><img id="heroImg1" src="images/campaign-black-saree.jpg" alt="Model wearing a black saree" fetchpriority="high" /></figure>
+      <figure class="hero-photo hero-photo--center"><img id="heroImg2" src="images/campaign-green-saree.jpg" alt="Model wearing a green embroidered saree" /></figure>
+      <figure class="hero-photo hero-photo--side"><img id="heroImg3" src="images/campaign-red-saree.jpg" alt="Model wearing a red saree" /></figure>
+    </div>
+    <div class="hero-text reveal">
+      <p class="script" data-i18n="hero.eyebrow">ঋতুর শেষ কালেকশন</p>
+      <h2 data-i18n="hero.title">ঋতুর শেষ সেল</h2>
+      <p id="tagline" class="lead"></p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn primary" data-i18n="hero.shop">এখনই কিনুন</a>
+        <a href="#offer" class="btn ghost" id="heroOfferLink" data-i18n="hero.offer">অফার দেখুন</a>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statCount">0</b><span data-i18n="stats.products">পণ্য</span></div>
+        <div><b id="statOff">0%</b><span data-i18n="stats.discount">পর্যন্ত ছাড়</span></div>
+        <div><b>64</b><span data-i18n="stats.delivery">জেলায় ডেলিভারি</span></div>
+      </div>
+    </div>
+  </div></section>
+      </div>
+      <section class="sale top-slide" id="offer" hidden>
+        <div class="sale-grid">
+          <div class="sale-text reveal">
+            <p class="script" id="saleTitle">শীতকালীন মেগা সেল</p>
+            <div class="upto" data-i18n="sale.upto">UP TO</div>
+            <div class="big50"><span id="saleNum">50</span><sup>%</sup></div>
+            <div class="offin" data-i18n="sale.off">OFF</div>
+            <div class="saleword">SALE</div>
+            <p id="saleSub" class="sale-sub"></p>
+            <div class="countdown" id="cd" hidden>
+              <div><b id="cdD">00</b><small data-i18n="time.days">দিন</small></div>
+              <div><b id="cdH">00</b><small data-i18n="time.hours">ঘণ্টা</small></div>
+              <div><b id="cdM">00</b><small data-i18n="time.minutes">মিনিট</small></div>
+              <div><b id="cdS">00</b><small data-i18n="time.seconds">সেকেন্ড</small></div>
+            </div>
+            <div class="coupon-chip" id="couponChip" hidden></div>
+            <a href="#shop" class="btn primary" id="saleBtn" data-i18n="sale.button">অফারের পণ্য দেখুন</a>
+          </div>
+          <div class="sale-art reveal">
+            <div class="arch sale-arch"><img id="saleImg" alt="" /></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="carousel-controls" id="carouselControls" hidden>
+      <button type="button" id="carouselPrev" aria-label="Previous slide" data-i18n-aria="carousel.previous">‹</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button type="button" id="carouselNext" aria-label="Next slide" data-i18n-aria="carousel.next">›</button>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feat reveal"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h12v10h-12zM14.5 10h4l3 3v3.5h-7z"/><circle cx="7" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></svg></span><div><b data-i18n="features.delivery">সারাদেশে ডেলিভারি</b><small id="featDel">ঢাকায় ২-৩ দিন</small></div></div>
+    <div class="feat reveal"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span><div><b data-i18n="features.payment">বিকাশ / নগদ</b><small data-i18n="features.secure">নিরাপদ পেমেন্ট</small></div></div>
+    <div class="feat reveal"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h12l-1.5 17h-9zM8 8h8M8.5 12h7"/></svg></span><div><b data-i18n="features.handmade">হাতে তৈরি</b><small data-i18n="features.unique">ইউনিক ডিজাইন</small></div></div>
+    <div class="feat reveal"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5-3.3 8-8 10-4.7-2-8-5-8-10V6z"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><div><b data-i18n="features.quality">কোয়ালিটি গ্যারান্টি</b><small data-i18n="features.promise">ভালো মানের নিশ্চয়তা</small></div></div>
+  </section>
+
+
+  <!-- COLLECTION CARDS -->
+  <section class="collection" id="collection">
+    <div class="sec-title reveal"><h3 data-i18n="collection.heading">THE COLLECTION</h3><span class="line"></span><a href="#shop" class="all" data-i18n="collection.all">সব দেখুন</a></div>
+    <div class="col-grid" id="colGrid"></div>
+  </section>
+
+  <!-- 3D ARC SHOWCASE -->
+  <section class="showcase" id="showcase">
+    <div class="showcase-head reveal">
+      <p class="script light" data-i18n="showcase.eyebrow">Saree Showcase</p>
+      <h3 data-i18n="showcase.heading">শাড়ির শোকেস</h3>
+      <p class="muted-l" data-i18n="showcase.hint">ড্র্যাগ বা সোয়াইপ করে ঘুরিয়ে দেখুন, কার্ডে ক্লিক করে বিস্তারিত দেখুন</p>
+    </div>
+    <div class="arc" id="arc"></div>
+    <div class="arc-meta" id="arcMeta"></div>
+    <div class="arc-ctrl"><button id="arcPrev" aria-label="আগে" data-i18n-aria="carousel.previous">‹</button><button id="arcNext" aria-label="পরে" data-i18n-aria="carousel.next">›</button></div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="section-head reveal">
+      <h3 data-i18n="shop.heading">আমাদের কালেকশন</h3>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="all" data-i18n="tabs.all">সব</button>
+        <button class="tab" data-tab="new" data-i18n="tabs.new">নতুন</button>
+        <button class="tab" data-tab="sale" data-i18n="tabs.sale">অফার</button>
+        <button class="tab" data-tab="trending" data-i18n="tabs.trending">ট্রেন্ডিং</button>
+        <button class="tab" data-tab="wish" data-i18n="tabs.wish">পছন্দ</button>
+      </div>
+    </div>
+    <div class="controls reveal">
+      <div class="cats" id="filters">
+        <button class="chip active" data-cat="all" data-i18n="categories.all">সব ধরন</button>
+        <button class="chip" data-cat="saree" data-i18n="categories.saree">শাড়ি</button>
+        <button class="chip" data-cat="bangle" data-i18n="categories.bangle">চুড়ি</button>
+      </div>
+      <input id="search" type="search" placeholder="খুঁজুন..." data-i18n-placeholder="search" />
+      <select id="sort">
+        <option value="def" data-i18n="sort.default">সাজানো: ডিফল্ট</option>
+        <option value="low" data-i18n="sort.low">দাম: কম থেকে বেশি</option>
+        <option value="high" data-i18n="sort.high">দাম: বেশি থেকে কম</option>
+        <option value="off" data-i18n="sort.discount">বেশি ছাড়</option>
+      </select>
+    </div>
+    <section class="category-shop" id="sareeSection">
+      <h4 data-i18n="categories.saree">শাড়ি</h4>
+      <div class="grid" id="sareeGrid"></div>
+    </section>
+    <section class="category-shop" id="bangleSection">
+      <h4 data-i18n="categories.bangle">চুড়ি</h4>
+      <div class="grid" id="bangleGrid"></div>
+    </section>
+  </section>
+
+  <!-- DETAIL ZOOM -->
+  <section class="detail" id="detail" hidden>
+    <div class="detail-grid">
+      <div class="detail-main reveal">
+        <img id="dMain" alt="" />
+        <i class="pin" id="pin1">1</i><i class="pin" id="pin2">2</i><i class="pin" id="pin3">3</i>
+      </div>
+      <div class="detail-side reveal">
+        <p class="script" data-i18n="detail.made">Made with love</p>
+        <h3 data-i18n="detail.heading">কাজের ডিটেইল</h3>
+        <p class="muted" id="dName"></p>
+        <div class="zooms">
+          <div class="zoom-box"><span data-i18n="detail.one">Detail 1</span><div id="z1"></div></div>
+          <div class="zoom-box"><span data-i18n="detail.two">Detail 2</span><div id="z2"></div></div>
+          <div class="zoom-box"><span data-i18n="detail.three">Detail 3</span><div id="z3"></div></div>
+        </div>
+        <button class="btn primary" id="dBtn" data-i18n="detail.button">এই শাড়িটি দেখুন</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h3 class="center reveal" data-i18n="how.heading">অর্ডার করবেন যেভাবে</h3>
+    <div class="steps">
+      <div class="step reveal"><i data-i18n="steps.one">১</i><b data-i18n="steps.choose">পছন্দ করুন</b><p data-i18n="steps.chooseText">প্রোডাক্ট কার্টে যোগ করুন।</p></div>
+      <div class="step reveal"><i data-i18n="steps.two">২</i><b data-i18n="steps.address">ঠিকানা দিন</b><p data-i18n="steps.addressText">নাম, ফোন ও ডেলিভারি ঠিকানা লিখুন।</p></div>
+      <div class="step reveal"><i data-i18n="steps.three">৩</i><b data-i18n="steps.payment">বিকাশ/নগদে পাঠান</b><p data-i18n="steps.paymentText">নম্বরে Send Money করে TrxID দিন।</p></div>
+      <div class="step reveal"><i data-i18n="steps.four">৪</i><b data-i18n="steps.confirm">কনফার্মেশন</b><p data-i18n="steps.confirmText">আমরা যাচাই করে অর্ডার কনফার্ম করব।</p></div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="footer-feature-row">
+      <section class="footer-follow">
+        <p class="footer-kicker" data-i18n="footer.follow">Follow us</p>
+        <a class="footer-handle" href="https://www.instagram.com/sharee_niketan_99/" target="_blank" rel="noopener">@sharee_niketan_99</a>
+        <div class="footer-photo-strip" aria-label="Sharee Niketan sarees on Instagram">
+          <a href="https://www.instagram.com/sharee_niketan_99/" target="_blank" rel="noopener"><img src="images/saree-1.jpg" alt="Cream embroidered saree" loading="lazy" /></a>
+          <a href="https://www.instagram.com/sharee_niketan_99/" target="_blank" rel="noopener"><img src="images/saree-2.jpg" alt="Peach embroidered saree" loading="lazy" /></a>
+          <a href="https://www.instagram.com/sharee_niketan_99/" target="_blank" rel="noopener"><img src="images/saree-3.jpg" alt="Maroon embroidered saree" loading="lazy" /></a>
+          <a href="https://www.instagram.com/sharee_niketan_99/" target="_blank" rel="noopener"><img src="images/saree-4.jpg" alt="Purple embroidered saree" loading="lazy" /></a>
+          <a href="https://www.instagram.com/sharee_niketan_99/" target="_blank" rel="noopener"><img src="images/saree-5.jpg" alt="Green embroidered saree" loading="lazy" /></a>
+        </div>
+      </section>
+      <section class="footer-newsletter">
+        <p class="footer-kicker" data-i18n="footer.updatesKicker">Be the first to know</p>
+        <h3 data-i18n="footer.style">Wear Your Elegance, Own Your Style</h3>
+        <p data-i18n="footer.updatesCopy">Get collection news and exclusive offers.</p>
+        <form id="footerUpdatesForm">
+          <label class="sr-only" for="footerEmail" data-i18n="footer.email">Email address</label>
+          <input id="footerEmail" name="email" type="email" autocomplete="email" placeholder="Enter your email" data-i18n-placeholder="footer.emailPlaceholder" required />
+          <button type="submit" data-i18n="footer.subscribe">Subscribe</button>
+        </form>
+        <small data-i18n="footer.updateNote">WhatsApp will open so you can request updates.</small>
+      </section>
+    </div>
+    <div class="footer-main">
+      <section class="footer-brand">
+        <a class="footer-wordmark" href="#home" id="footBrandName">Sharee Niketan</a>
+        <p class="footer-tagline" data-i18n="footer.slogan">Elegance in Every Drape</p>
+        <p class="footer-values">Beauty · Tradition · Grace</p>
+        <p id="footTag"></p>
+        <p class="footer-story" data-i18n="footer.story">Where Every Saree Tells A Story</p>
+      </section>
+      <section class="footer-column">
+        <h4 data-i18n="footer.shop">Shop</h4>
+        <a href="#shop" data-i18n="footer.allProducts">All products</a>
+        <a href="#shop" data-i18n="categories.saree">Sarees</a>
+        <a href="#shop" data-i18n="categories.bangle">Bangles</a>
+      </section>
+      <section class="footer-column">
+        <h4 data-i18n="footer.customerCare">Customer care</h4>
+        <a href="#how" data-i18n="nav.how">How to order</a>
+        <a id="waLink" href="#" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp</a>
+        <a class="admin-link footer-admin-entry" href="admin.html" data-i18n="footer.admin">Admin Login</a>
+      </section>
+      <section class="footer-column">
+        <h4 data-i18n="footer.about">About us</h4>
+        <a href="#home" data-i18n="footer.ourStory">Our story</a>
+        <a href="#showcase" data-i18n="nav.showcase">Showcase</a>
+        <a id="fbLink" href="#" target="_blank" rel="noopener" data-i18n="footer.facebook">Facebook page</a>
+      </section>
+      <section class="footer-column footer-contact">
+        <h4 data-i18n="footer.contact">Contact us</h4>
+        <a href="tel:+8801715973265">+880 1715-973265</a>
+        <a href="https://maps.google.com/?q=Uttara%2C%20Dhaka%2C%20Bangladesh%201230" target="_blank" rel="noopener" data-i18n="footer.location">Uttara, Dhaka, Bangladesh 1230</a>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <div class="pay-badges"><span class="pill bk">bKash</span><span class="pill ng">Nagad</span><span class="pill">Cash on delivery</span></div>
+      <small>© <span id="year"></span> Sharee Niketan. <span data-i18n="footer.rights">সর্বস্বত্ব সংরক্ষিত।</span></small>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="images/whatsapp-icon.png" alt="" width="40" height="40" /></a>
+  <button class="to-top" id="toTop" aria-label="উপরে" data-i18n-aria="scroll.top">↑</button>
+  <nav class="mobile-dock" aria-label="Quick navigation">
+    <a href="#home" data-i18n="nav.home">হোম</a>
+    <a href="#shop" data-i18n="nav.collection">কালেকশন</a>
+    <button id="mobileCart" type="button"><span data-i18n="cart">কার্ট</span><span class="mobile-count" id="mobileCartCount">0</span></button>
+    <button id="mobileAccount" type="button" data-i18n="account.profile">প্রোফাইল</button>
+  </nav>
+
+  <!-- Cart -->
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head"><h4 data-i18n="cart.title">আপনার কার্ট</h4><button id="closeCart" aria-label="Close" data-i18n-aria="close">✕</button></div>
+    <div class="free-ship" id="freeShip"></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="coupon-row"><input id="couponIn" placeholder="কুপন কোড" data-i18n-placeholder="coupon.placeholder" /><button id="couponBtn" data-i18n="coupon.apply">প্রয়োগ</button></div>
+      <div class="row"><span data-i18n="summary.subtotal">সাবটোটাল</span><b id="subtotal">৳0</b></div>
+      <div class="row" id="discRow" hidden><span data-i18n="summary.coupon">কুপন ছাড়</span><b id="discount">−৳0</b></div>
+      <button class="btn primary full" id="checkoutBtn" data-i18n="cart.checkout">চেকআউট করুন</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Quick view -->
+  <div class="modal" id="qv">
+    <div class="modal-box wide">
+      <button class="modal-x" id="closeQv" aria-label="Close" data-i18n-aria="close">✕</button>
+      <div class="qv-grid">
+        <div class="qv-media"><div class="zoom" id="qvMain"></div><div class="thumbs" id="qvThumbs"></div></div>
+        <div class="qv-info" id="qvInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer account prototype: this browser-only profile is not secure authentication. -->
+  <div class="modal" id="accountModal">
+    <div class="modal-box account-box">
+      <button class="modal-x" id="closeAccount" aria-label="Close" data-i18n-aria="close">✕</button>
+      <div id="accountGuest">
+        <p class="account-kicker" data-i18n="account.kicker">CUSTOMER ACCOUNT</p>
+        <h4 data-i18n="account.title">লগইন / প্রোফাইল তৈরি</h4>
+        <p class="account-intro" data-i18n="account.intro">অর্ডার করতে এবং অর্ডার ট্র্যাক করতে আপনার তথ্য দিন।</p>
+        <p class="demo-banner" data-i18n="account.demo">ডেমো: নিরাপদ লগইন/OTP এখনো যুক্ত নয়। তথ্য শুধু এই ব্রাউজারে থাকবে।</p>
+        <form id="accountForm">
+          <input name="name" placeholder="আপনার নাম" data-i18n-placeholder="form.name" maxlength="80" autocomplete="name" required />
+          <input name="phone" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" data-i18n-placeholder="form.phone" pattern="01[0-9]{9}" inputmode="numeric" autocomplete="tel" required />
+          <textarea name="address" placeholder="সম্পূর্ণ ঠিকানা (ঐচ্ছিক)" data-i18n-placeholder="form.addressOptional" autocomplete="street-address"></textarea>
+          <button class="btn primary full" type="submit" data-i18n="account.continue">Continue as customer</button>
+        </form>
+      </div>
+      <div id="accountProfile" hidden>
+        <p class="account-kicker" data-i18n="account.profile">প্রোফাইল</p>
+        <h4 id="profileName"></h4>
+        <p class="account-intro" id="profilePhone"></p>
+        <p class="account-address" id="profileAddress"></p>
+        <div class="account-orders-head">
+          <h5 data-i18n="account.orders">আপনার অর্ডার</h5>
+          <span class="account-demo-tag" data-i18n="account.deviceOnly">এই ডিভাইস</span>
+        </div>
+        <div class="account-orders" id="accountOrders"></div>
+        <div class="account-actions">
+          <button class="btn ghost" id="editAccount" type="button" data-i18n="account.edit">তথ্য পরিবর্তন</button>
+          <button class="btn primary" id="logoutAccount" type="button" data-i18n="account.logout">লগআউট</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-x" id="closeModal" aria-label="Close" data-i18n-aria="close">✕</button>
+      <div id="stepForm">
+        <h4 data-i18n="checkout.delivery">ডেলিভারি তথ্য</h4>
+        <form id="orderForm">
+          <input name="name" placeholder="আপনার নাম" data-i18n-placeholder="form.name" required />
+          <input name="phone" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" data-i18n-placeholder="form.phone" pattern="01[0-9]{9}" inputmode="numeric" required />
+          <textarea name="address" placeholder="সম্পূর্ণ ঠিকানা" data-i18n-placeholder="form.address" required></textarea>
+          <select name="area" id="area">
+            <option value="in" data-i18n="area.inside">ঢাকার ভিতরে</option>
+            <option value="out" data-i18n="area.outside">ঢাকার বাইরে</option>
+          </select>
+
+          <h4 data-i18n="checkout.payment">পেমেন্ট মেথড</h4>
+          <div class="pay-methods">
+            <label class="pay">
+              <input type="radio" name="method" value="bkash" checked />
+              <span class="pay-option">
+                <span class="pay-mark bk">bK</span>
+                <span class="pay-copy"><b>bKash</b><small data-i18n="pay.manual">Manual transfer</small></span>
+                <span class="pay-select" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="pay">
+              <input type="radio" name="method" value="nagad" />
+              <span class="pay-option">
+                <span class="pay-mark ng">N</span>
+                <span class="pay-copy"><b>Nagad</b><small data-i18n="pay.manual">Manual transfer</small></span>
+                <span class="pay-select" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="pay">
+              <input type="radio" name="method" value="cod" />
+              <span class="pay-option">
+                <span class="pay-mark cod">৳</span>
+                <span class="pay-copy"><b data-i18n="pay.cod">Cash on delivery</b><small data-i18n="pay.arrives">Pay when it arrives</small></span>
+                <span class="pay-select" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+          <div class="pay-box" id="payBox"></div>
+          <p class="manual-note" id="paymentNote" data-i18n="checkout.manualNote">অর্ডার জমা হলে আমরা TrxID যাচাই করে কনফার্ম করব।</p>
+
+          <div class="manual-payment-fields" id="manualPaymentFields">
+            <input name="sender" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" data-i18n-placeholder="form.sender" pattern="01[0-9]{9}" inputmode="numeric" />
+            <input name="trx" placeholder="Transaction ID (TrxID)" data-i18n-placeholder="form.trx" minlength="6" style="text-transform:uppercase" />
+          </div>
+
+          <div class="summary" id="summary"></div>
+          <button class="btn primary full" type="submit" data-i18n="form.submit">অর্ডার সাবমিট করুন</button>
+        </form>
+      </div>
+      <div id="stepDone" hidden>
+        <div class="done">
+          <div class="tick">✓</div>
+          <h4 data-i18n="done.title">অর্ডার গ্রহণ করা হয়েছে</h4>
+          <p><span data-i18n="done.id">অর্ডার আইডি:</span> <b id="doneId"></b></p>
+          <p data-i18n="done.wait">আপনার পেমেন্ট যাচাই চলছে। কনফার্ম হলে আপনাকে জানানো হবে।</p>
+          <a id="doneWa" class="btn primary" target="_blank" rel="noopener" data-i18n="done.whatsapp">WhatsApp-এ কনফার্ম করুন</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
