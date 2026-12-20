@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
-:root{--font:'Lato','Hind Siliguri',system-ui,sans-serif;--maroon:#8a1538;--maroon-d:#4f0b1f;--gold:#d9b86c;--cream:#fdf6f5;--ink:#2a1a20;--mute:#7b6a70;--line:color-mix(in srgb,var(--maroon) 12%,#fff);--ok:#1f8f4e;--red:#c0392b}
+:root{--font:'Lato','Hind Siliguri',system-ui,sans-serif;--maroon:#a8741f;--maroon-d:#5a3d0f;--gold:#d9b86c;--cream:#fffaf0;--ink:#2a1a20;--mute:#7b6a70;--line:color-mix(in srgb,var(--maroon) 12%,#fff);--ok:#1f8f4e;--red:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.5}
 h1,h2,h3,.serif{font-family:var(--font)}
@@ -351,6 +351,30 @@ footer{background:var(--maroon-d)}
 .sale .coupon{background:#fff;color:var(--maroon)}
 .sale .btn{background:var(--gold);color:var(--maroon-d)}
 .sale{padding:44px 28px}
+
+/* v4: light golden theme */
+.eos,.sale{background:linear-gradient(160deg,#fffaea,#f6e5b8);color:var(--maroon-d);box-shadow:0 14px 36px color-mix(in srgb,var(--maroon) 22%,transparent)}
+.eos .brand,.eos h1,.eos .es b{color:var(--maroon-d)}
+.eos .tag2,.eos .kick,.eos .sub2,.eos .es small{color:#7a6130}
+.eos .es div{border-color:#c9a85e66}
+.eos .dm{background:var(--maroon)}
+.eos .b1{background:var(--maroon);color:#fff}
+.eos .b2{color:var(--maroon-d);box-shadow:inset 0 0 0 1.5px var(--maroon)}
+.arches .a,.arch,.sale .arch2{box-shadow:0 12px 28px color-mix(in srgb,var(--maroon-d) 35%,transparent);background:#fff6dc}
+.sale .k2,.sale .upto,.sale .off,.sale .sl{color:var(--maroon-d)}
+.sale .big{color:var(--maroon)}
+.sale .ssub{color:#7a6130}
+.sale .cd div{background:var(--maroon-d);color:#ffe9a8}.sale .cd small,.sale .cd span{color:#f3dfa6}
+.sale .coupon{background:#fff;color:var(--maroon-d)}
+.sale .btn{background:var(--maroon);color:#fff}
+.info{background:linear-gradient(160deg,#f6e5b8,#ecd291);color:var(--maroon-d)}
+.info h2,.info h3,.info b,.info p,.info a{color:var(--maroon-d)}
+.icards>div{background:#ffffff80;color:var(--maroon-d)}
+footer{background:var(--maroon-d);color:#f6e8c4}
+.cartn{background:#fff3cf;color:var(--maroon-d)}
+.sdots .dt{background:#e3c982}
+header,.drawer,.modal{background:#fffdf6}
+.how{background:#fbf1d6}.trust .ic{background:#fbf1d6;color:var(--maroon-d)}.ins .c{background:#fff8e6}.admlink{color:var(--maroon-d)}
 </style>
 </head>
 <body>
@@ -592,7 +616,7 @@ const SEED = {
   {name:'Purple Mirror-Work Bangle Set',name_bn:'পার্পল মিরর-ওয়ার্ক চুড়ি সেট',category:'bangle',description:'Purple silk-thread bangles with mirror work and silver beads. Sold as a set. (Sample price, edit in admin.)',price:480,stock:6,image_url:'images/bangle-1.jpg'}
  ],
  coupons:[{code:'SN10',percent:10,min_order:0,active:true}],
- settings:{theme_color:'#8a1538',logo_url:'images/logo.png',hero_1:'images/campaign-black-saree.jpg',hero_2:'images/campaign-green-saree.jpg',hero_3:'images/campaign-red-saree.jpg',hero_sale:'images/bangle-extra.jpg',shop_name:'Sharee Niketan',whatsapp:'8801700000000',announcement:'Winter collection sale is on',sale_end:new Date(Date.now()+16*864e5).toISOString(),free_delivery_min:'5000',delivery_fee:'100'}
+ settings:{theme_color:'#a8741f',logo_url:'images/logo.png',hero_1:'images/campaign-black-saree.jpg',hero_2:'images/campaign-green-saree.jpg',hero_3:'images/campaign-red-saree.jpg',hero_sale:'images/bangle-extra.jpg',shop_name:'Sharee Niketan',whatsapp:'8801700000000',announcement:'Winter collection sale is on',sale_end:new Date(Date.now()+16*864e5).toISOString(),free_delivery_min:'5000',delivery_fee:'100'}
 };
 function demoInit(){
   if(localStorage.sn_ver!=='3'){
@@ -664,7 +688,7 @@ const pName = p => (lang==='bn' && p.name_bn) ? p.name_bn : p.name;
 const discPct = p => p.old_price && p.old_price>p.price ? Math.round((1-p.price/p.old_price)*100) : 0;
 
 function shade(hex,f){const n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')}
-function applyTheme(c){ c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8a1538'; const r=document.documentElement.style; r.setProperty('--maroon',c); r.setProperty('--maroon-d',shade(c,.58)) }
+function applyTheme(c){ c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#a8741f'; const r=document.documentElement.style; r.setProperty('--maroon',c); r.setProperty('--maroon-d',shade(c,.58)) }
 function applyLang(){
   applyTheme(S.theme_color);
   const lg=S.logo_url||''; $('#logoImg').src=lg; $('#logoImg').classList.toggle('hide',!lg); $('#logoFb').classList.toggle('hide',!!lg); $('#fav').href=lg||'data:,';
@@ -1163,7 +1187,7 @@ async function aSet(m){
    ${f('free_delivery_min','Free delivery over (৳)','number')}${f('delivery_fee','Delivery fee (৳)','number')}
   <div class="full"><label>Home page slider photos: 3 arch photos and the sale slide photo. Choose a file to replace; it saves immediately.</label><div style="display:flex;gap:14px;flex-wrap:wrap">${[1,2,3,'sale'].map(n=>`<div><img id="hp${n}" src="${esc(s['hero_'+n]||'')}" style="width:90px;height:110px;object-fit:cover;border-radius:45px 45px 6px 6px;background:#f3e7ea;display:block;margin-bottom:6px"><small style="display:block;color:var(--mute);margin-bottom:4px">${n==='sale'?'Sale slide':'Arch '+n}</small><input type="file" accept="image/*" data-hero="${n}" style="width:160px;font-size:12px;padding:4px"></div>`).join('')}</div></div>
   <div class="full"><label>Page logo (shown in the header and the browser tab)</label><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img id="lgPrev" src="${esc(s.logo_url||'')}" style="height:44px;max-width:160px;object-fit:contain;background:#f6f2f3;border-radius:8px;${s.logo_url?'':'display:none'}"><input type="file" accept="image/*" id="lgFile" style="width:210px;font-size:12px;padding:4px"><button class="btn sm ghost" id="lgDel" type="button">Remove logo</button></div></div>
-  <div class="full"><label>Theme color (changes buttons, headings and accents across the whole site)</label><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${[['#6b0d2a','Maroon'],['#8a1538','Rose'],['#1f6f4a','Green'],['#0f6b73','Teal'],['#1e3a6e','Navy'],['#5b2a86','Plum'],['#8a4b14','Brown']].map(([c,n])=>`<button type="button" data-theme="${c}" title="${n}" style="width:34px;height:34px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 0 0 1px #d9cdd1"></button>`).join('')}<input type="color" id="thC" value="${esc(s.theme_color||'#6b0d2a')}" style="width:46px;height:36px;padding:2px"></div></div>
+  <div class="full"><label>Theme color (changes buttons, headings and accents across the whole site)</label><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${[['#6b0d2a','Maroon'],['#a8741f','Rose'],['#1f6f4a','Green'],['#0f6b73','Teal'],['#1e3a6e','Navy'],['#5b2a86','Plum'],['#8a4b14','Brown']].map(([c,n])=>`<button type="button" data-theme="${c}" title="${n}" style="width:34px;height:34px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 0 0 1px #d9cdd1"></button>`).join('')}<input type="color" id="thC" value="${esc(s.theme_color||'#6b0d2a')}" style="width:46px;height:36px;padding:2px"></div></div>
   </div><button class="btn" id="sSave" style="margin-top:14px">Save settings</button></div>`;
   $$('[data-hero]').forEach(i=>i.onchange=async e=>{const f=e.target.files[0]; if(!f) return; try{const u=await DB.upload(f); await DB.saveSettings({['hero_'+i.dataset.hero]:u}); $('#hp'+i.dataset.hero).src=u; toast('Photo saved')}catch(er){toast(er.message)}});
   const setTheme=async c=>{ try{ await DB.saveSettings({theme_color:c}); S.theme_color=c; applyTheme(c); toast('Color saved') }catch(er){ toast(er.message) } };
