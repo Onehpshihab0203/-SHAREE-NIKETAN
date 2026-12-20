@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
-:root{--font:'Lato','Hind Siliguri',system-ui,sans-serif;--maroon:#6b0d2a;--maroon-d:#3d0716;--gold:#d9b86c;--cream:#f7f1ec;--ink:#2a1a20;--mute:#7b6a70;--line:color-mix(in srgb,var(--maroon) 12%,#fff);--ok:#1f8f4e;--red:#c0392b}
+:root{--font:'Lato','Hind Siliguri',system-ui,sans-serif;--maroon:#b3234a;--maroon-d:#641429;--gold:#d9b86c;--cream:#f7f1ec;--ink:#2a1a20;--mute:#7b6a70;--line:color-mix(in srgb,var(--maroon) 12%,#fff);--ok:#1f8f4e;--red:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.5}
 h1,h2,h3,.serif{font-family:var(--font)}
@@ -548,7 +548,7 @@ const SEED = {
   {name:'Purple Mirror-Work Bangle Set',name_bn:'পার্পল মিরর-ওয়ার্ক চুড়ি সেট',category:'bangle',description:'Purple silk-thread bangles with mirror work and silver beads. Sold as a set. (Sample price, edit in admin.)',price:480,stock:6,image_url:'images/bangle-1.jpg'}
  ],
  coupons:[{code:'SN10',percent:10,min_order:0,active:true}],
- settings:{logo_url:'images/logo.png',hero_1:'images/campaign-black-saree.jpg',hero_2:'images/campaign-green-saree.jpg',hero_3:'images/campaign-red-saree.jpg',hero_sale:'images/bangle-extra.jpg',shop_name:'Sharee Niketan',whatsapp:'8801700000000',announcement:'Winter collection sale is on',sale_end:new Date(Date.now()+16*864e5).toISOString(),free_delivery_min:'5000',delivery_fee:'100'}
+ settings:{theme_color:'#b3234a',logo_url:'images/logo.png',hero_1:'images/campaign-black-saree.jpg',hero_2:'images/campaign-green-saree.jpg',hero_3:'images/campaign-red-saree.jpg',hero_sale:'images/bangle-extra.jpg',shop_name:'Sharee Niketan',whatsapp:'8801700000000',announcement:'Winter collection sale is on',sale_end:new Date(Date.now()+16*864e5).toISOString(),free_delivery_min:'5000',delivery_fee:'100'}
 };
 function demoInit(){
   if(localStorage.sn_ver!=='3'){
@@ -620,7 +620,7 @@ const pName = p => (lang==='bn' && p.name_bn) ? p.name_bn : p.name;
 const discPct = p => p.old_price && p.old_price>p.price ? Math.round((1-p.price/p.old_price)*100) : 0;
 
 function shade(hex,f){const n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')}
-function applyTheme(c){ c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#6b0d2a'; const r=document.documentElement.style; r.setProperty('--maroon',c); r.setProperty('--maroon-d',shade(c,.56)) }
+function applyTheme(c){ c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#b3234a'; const r=document.documentElement.style; r.setProperty('--maroon',c); r.setProperty('--maroon-d',shade(c,.56)) }
 function applyLang(){
   applyTheme(S.theme_color);
   const lg=S.logo_url||''; $('#logoImg').src=lg; $('#logoImg').classList.toggle('hide',!lg); $('#logoFb').classList.toggle('hide',!!lg); $('#fav').href=lg||'data:,';

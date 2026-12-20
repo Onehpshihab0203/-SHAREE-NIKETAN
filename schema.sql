@@ -126,7 +126,8 @@ insert into products(name, name_bn, category, description, price, old_price, sto
  ('Purple Mirror-Work Bangle Set','পার্পল মিরর-ওয়ার্ক চুড়ি সেট','bangle','Purple silk-thread bangles with mirror work and silver beads. Sold as a set.',480,null,6,false,false,'images/bangle-1.jpg');
 
 insert into settings(key, value) values
- ('logo_url','images/logo.png'),
+ ('theme_color','#b3234a'),
+  ('logo_url','images/logo.png'),
  ('hero_1','images/campaign-black-saree.jpg'),
  ('hero_2','images/campaign-green-saree.jpg'),
  ('hero_3','images/campaign-red-saree.jpg'),
