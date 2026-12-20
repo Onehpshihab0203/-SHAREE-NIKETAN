@@ -1,57 +1,37 @@
-# Sharee Niketan
+# Sharee Niketan: Website + Admin Panel
 
-## লোকাল ডেভেলপমেন্ট
+## Files
+- `index.html`: the whole website (shop + admin panel at `#/admin`)
+- `images/`: your product photos, slider photos, logo and WhatsApp icon (keep this folder next to `index.html`)
+- `schema.sql`: database tables, security rules and image storage for Supabase
 
-প্রকল্পটি Vercel serverless API ব্যবহার করে। Vercel CLI দিয়ে চালান:
+## Which database? Supabase (free)
+PostgreSQL database + admin login + image storage in one place. The free plan is enough for a shop like this.
 
-```powershell
-vercel env pull .env.local
-vercel dev
-```
+## Try it right now (demo mode)
+Open `index.html` in a browser. Click **Admin Login** in the footer, password is given to you privately (it is not stored in the code).
+Demo data is saved only in your own browser, so it is for testing. Sample orders are included so the dashboard has something to show; use "Clear sample orders & stats" in the admin to remove them.
 
-তারপর `http://localhost:3000` খুলুন। শুধু static HTTP server চালালে অ্যাডমিন লগইন, GitHub sync ও image upload API পাওয়া যাবে না।
+## Go live with a real database
+1. Create a free project at supabase.com.
+2. SQL Editor > New query > paste all of `schema.sql` > Run.
+3. Authentication > Users > Add user: your admin email + password (turn on "Auto confirm").
+4. Project Settings > API: copy the **Project URL** and the **anon public key**.
+5. In `index.html`, find `CONFIG` near the bottom and paste them:
+   ```js
+   SUPABASE_URL: 'https://xxxx.supabase.co',
+   SUPABASE_ANON_KEY: 'eyJ...',
+   ```
+6. Host the whole folder (index.html + images) for free: Netlify Drop (drag the folder), Vercel, or Cloudflare Pages.
 
-## Vercel ও GitHub সেটআপ
+## What you can do in the admin panel
+- **Products**: add, edit, delete, upload photos, change price and stock (+/−), quick −10% / −20% / Reset discount, show/hide, New and Trending badges, new categories
+- **Orders**: see customer, items, payment, and set status (new, confirmed, shipped, delivered, cancelled)
+- **Coupons**: create codes (e.g. SN10), percent, minimum order, on/off
+- **Dashboard**: revenue, orders, new customers, trend chart, sales funnel, product ranking, orders by hour, payment methods, insights
+- **Settings**: page logo, theme color, home page slider photos (3 arch photos + sale slide photo), shop name, WhatsApp number, top announcement, sale countdown end, free-delivery limit and fee
 
-1. GitHub repository-টি Vercel project-এর সঙ্গে link করুন; production branch `GITHUB_BRANCH`-এর সঙ্গে মিলতে হবে।
-2. Vercel → Project Settings → Environment Variables-এ নিচের secret/config যোগ করুন:
-   - `ADMIN_PASSWORD`: শক্তিশালী, অনন্য অ্যাডমিন পাসওয়ার্ড। এটি source code বা browser storage-এ রাখবেন না।
-   - `SESSION_SECRET`: কমপক্ষে ৩২ অক্ষরের random secret।
-   - `GITHUB_OWNER`: GitHub owner/organization নাম।
-   - `GITHUB_REPO`: repository নাম।
-   - `GITHUB_BRANCH`: branch নাম, সাধারণত `main`।
-   - `GITHUB_TOKEN`: Fine-grained token; শুধু এই repository-তে Contents: Read and write permission দিন।
-3. Environment Variables যোগ/বदलানোর পর redeploy করুন. Secret/token-কে chat, screenshot, commit, client-side code-এ শেয়ার করবেন না.
-4. `https://আপনার-সাইট.vercel.app/admin.html`-এ গিয়ে `admin@gmail.com` ও `ADMIN_PASSWORD` দিয়ে লগইন করুন। Admin account customer profile থেকে আলাদা।
-
-অ্যাডমিনের বর্তমান session HTTP-only cookie-তে থাকে; GitHub token শুধু Vercel function-এ ব্যবহৃত হয়। পণ্য বা ছবি সংরক্ষণ করলে GitHub-এ commit হয়; repository Vercel-এর সঙ্গে link থাকলে deploy স্বয়ংক্রিয়ভাবে শুরু হবে।
-
-আপনার আগের বার্তায় দেওয়া অস্থায়ী পাসওয়ার্ডটি আর ব্যবহার না করে Vercel-এ নতুন, শক্তিশালী পাসওয়ার্ড সেট করুন—সেটি source code-এ যোগ করবেন না।
-
-## পণ্য, দাম, ছবি ও review
-
-- Admin dashboard-এ product name, current price, optional previous price, stock, category, tags, description, offer/settings edit করুন.
-- Storefront বাংলা দিয়ে শুরু হয়; header-এর language button দিয়ে English-এ বদলানো যায়। Saree ও bangle আলাদা section-এ থাকে এবং সক্রিয় offer hero-এর পর swipe করা যায়।
-- Customer login/profile এবং order tracking এখন browser-only prototype: কোনো password, OTP বা server-side customer authentication নেই। Profile ও order history শুধু একই browser-এর local storage-এ থাকে; production-এ চালুর আগে secure auth ও database যুক্ত করতে হবে।
-- নতুন পণ্যের জন্য বাংলা নাম/বর্ণনার পাশাপাশি English name/description-ও দিন; English fields ফাঁকা থাকলে বাংলা কনটেন্ট fallback হবে। Admin settings-এ English tagline, announcement, sale title/description ও ticker-ও edit করা যায়।
-- JPG/PNG/WEBP upload browser-এ compress হয়ে GitHub-এর `images/products/`-এ যায়। Upload করা ছবি পণ্যে attach করে `products.json`-ও GitHub-এ save হয়।
-- Trending controls dashboard-এ থাকে; storefront-এ আলাদা Trending banner নেই, তবে collection filter থাকে।
-- Admin-এর review panel GitHub-এর `reviews.json` দেখায়। এই build-এ customer review submission নেই; review যোগ/পরিচালনার জন্য repository-তে ওই JSON file update করতে হবে। উদাহরণ:
-
-```json
-[
-  {
-    "customerName": "কাস্টমারের নাম",
-    "productName": "পণ্যের নাম",
-    "rating": 5,
-    "message": "রিভিউ",
-    "date": "2026-12-15"
-  }
-]
-```
-
-## দোকানের তথ্য
-
-`products.json` → `settings`-এ WhatsApp, bKash ও Nagad নম্বর আপনার আসল নম্বর দিয়ে update করুন। বর্তমানে সেখানে placeholder নম্বর আছে।
-
-Checkout-এর আগে customer demo profile লাগে। Checkout-এ Cash on Delivery বা bKash/Nagad manual transfer বেছে নেওয়া যায়। Manual transfer order TrxID verification-এর অপেক্ষায় থাকে; COD order store confirmation-এর অপেক্ষায় থাকে। এটি live payment gateway নয় এবং payment/order delivery status স্বয়ংক্রিয়ভাবে confirmed দেখায় না। Automated payment বা production customer login চালু করতে server-side gateway/auth ও database আলাদাভাবে সেটআপ করতে হবে।
+## Notes
+- The shop has English/বাংলা toggle. Add a Bangla name to each product for the Bangla view.
+- Orders reduce stock automatically.
+- For real bKash/Nagad payments you would later add a payment gateway; right now these are recorded as the chosen payment method (confirm by phone).
