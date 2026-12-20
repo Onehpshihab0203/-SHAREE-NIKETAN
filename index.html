@@ -834,7 +834,7 @@ $('#langBtn').onclick=()=>{ lang=lang==='en'?'bn':'en'; lset('sn_lang',lang); ap
 $('#burger').onclick=()=>$('#nav').classList.toggle('open'); $('#nav').onclick=()=>$('#nav').classList.remove('open');
 $('#q').oninput=renderGrid; $('#sort').onchange=renderGrid;
 $('#cpApply').onclick=applyCoupon; $('#coGo').onclick=placeOrder;
-$('#admBtn').onclick=async()=>{ if(await DB.isAdmin()) location.hash='#/admin'; else { $('#lgHint').textContent=LIVE?'':'Demo mode: admin login works after the database is connected.'; $('#lgEmail').style.display=LIVE?'':'none'; $('#lgOv').classList.add('on') } };
+$('#admBtn').onclick=async()=>{ if(await DB.isAdmin()) location.hash='#/admin'; else { $('#lgHint').textContent=''; $('#lgEmail').style.display=LIVE?'':'none'; $('#lgOv').classList.add('on') } };
 $('#lgGo').onclick=async()=>{ try{ await DB.login($('#lgEmail').value.trim(),$('#lgPass').value); $('#lgOv').classList.remove('on'); $('#lgPass').value=''; location.hash='#/admin' }catch(e){ $('#lgErr').textContent=e.message } };
 $('#lgPass').onkeydown=e=>{ if(e.key==='Enter') $('#lgGo').click() };
 
