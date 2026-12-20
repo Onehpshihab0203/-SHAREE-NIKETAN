@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
-:root{--font:'Lato','Hind Siliguri',system-ui,sans-serif;--maroon:#b3234a;--maroon-d:#641429;--gold:#d9b86c;--cream:#f7f1ec;--ink:#2a1a20;--mute:#7b6a70;--line:color-mix(in srgb,var(--maroon) 12%,#fff);--ok:#1f8f4e;--red:#c0392b}
+:root{--font:'Lato','Hind Siliguri',system-ui,sans-serif;--maroon:#b3234a;--maroon-d:#7a182f;--gold:#d9b86c;--cream:#fdf6f5;--ink:#2a1a20;--mute:#7b6a70;--line:color-mix(in srgb,var(--maroon) 12%,#fff);--ok:#1f8f4e;--red:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.5}
 h1,h2,h3,.serif{font-family:var(--font)}
@@ -307,6 +307,16 @@ body.bn .eos h1{text-transform:none;letter-spacing:0;font-weight:600;font-size:5
 .tb select{min-width:130px;flex:none}
 @media print{.side,.main>:not(.bcwrap),.ann,.shop-hd{display:none!important}body.isadmin #admin{display:block}.main{padding:0}}
 @media(max-width:860px){body.isadmin #admin{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.side .who,.side .mh,.side .sp{display:none}.main{padding:18px 14px}.stat4{grid-template-columns:1fr 1fr}}
+
+/* colour harmony v2: blush + rose + wine + gold */
+.eos{background:linear-gradient(180deg,#fff7f7,color-mix(in srgb,var(--maroon) 14%,#fff));border-color:color-mix(in srgb,var(--maroon) 28%,#fff)}
+.eos .brand,.eos h1,.eos .es b{color:var(--maroon-d)}
+.eos .tag2,.eos .kick,.eos .sub2,.eos .es small{color:color-mix(in srgb,var(--maroon-d) 70%,#fff)}
+.eos .es div{border-color:color-mix(in srgb,var(--maroon) 25%,#fff)}
+.eos .dm{background:var(--gold)}
+.sale{background:linear-gradient(135deg,#fff7f7,color-mix(in srgb,var(--maroon) 14%,#fff))}
+.info{background:linear-gradient(135deg,var(--maroon),var(--maroon-d))}
+footer{background:color-mix(in srgb,var(--maroon-d) 80%,#000)}
 </style>
 </head>
 <body>
@@ -620,7 +630,7 @@ const pName = p => (lang==='bn' && p.name_bn) ? p.name_bn : p.name;
 const discPct = p => p.old_price && p.old_price>p.price ? Math.round((1-p.price/p.old_price)*100) : 0;
 
 function shade(hex,f){const n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')}
-function applyTheme(c){ c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#b3234a'; const r=document.documentElement.style; r.setProperty('--maroon',c); r.setProperty('--maroon-d',shade(c,.56)) }
+function applyTheme(c){ c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#b3234a'; const r=document.documentElement.style; r.setProperty('--maroon',c); r.setProperty('--maroon-d',shade(c,.68)) }
 function applyLang(){
   applyTheme(S.theme_color);
   const lg=S.logo_url||''; $('#logoImg').src=lg; $('#logoImg').classList.toggle('hide',!lg); $('#logoFb').classList.toggle('hide',!!lg); $('#fav').href=lg||'data:,';
