@@ -1,0 +1,115 @@
+{
+ "products": [
+  {
+   "name": "Cream Organza Saree with Copper Embroidery",
+   "name_bn": "কপার এমব্রয়ডারি ক্রিম অর্গানজা শাড়ি",
+   "category": "saree",
+   "description": "Lightweight organza with a scalloped border, copper-thread embroidery and stone detailing.",
+   "price": 3500,
+   "old_price": 4200,
+   "stock": 5,
+   "is_new": true,
+   "is_trending": true,
+   "image_url": "/images/saree-1.jpg"
+  },
+  {
+   "name": "Peach Organza Saree with Copper Embroidery",
+   "name_bn": "কপার এমব্রয়ডারি পিচ অর্গানজা শাড়ি",
+   "category": "saree",
+   "description": "Floral motifs and stonework make this a graceful choice for parties and weddings.",
+   "price": 3500,
+   "stock": 8,
+   "is_new": true,
+   "image_url": "/images/saree-2.jpg"
+  },
+  {
+   "name": "Maroon Organza Saree with Copper Embroidery",
+   "name_bn": "কপার এমব্রয়ডারি মেরুন অর্গানজা শাড়ি",
+   "category": "saree",
+   "description": "Golden copper embroidery adds a rich finish to the deep maroon shade.",
+   "price": 3600,
+   "stock": 3,
+   "is_trending": true,
+   "image_url": "/images/saree-3.jpg"
+  },
+  {
+   "name": "Purple Organza Saree with Copper Embroidery",
+   "name_bn": "কপার এমব্রয়ডারি পার্পল অর্গানজা শাড়ি",
+   "category": "saree",
+   "description": "A beautiful embroidered border paired with a luminous purple tone.",
+   "price": 3600,
+   "stock": 3,
+   "image_url": "/images/saree-4.jpg"
+  },
+  {
+   "name": "Green Saree with Rose Embroidery",
+   "name_bn": "রোজ এমব্রয়ডারি সবুজ শাড়ি",
+   "category": "saree",
+   "description": "Diagonal lines, red rose motifs and a delicate lattice border.",
+   "price": 3800,
+   "old_price": 4500,
+   "stock": 2,
+   "is_trending": true,
+   "image_url": "/images/saree-5.jpg"
+  },
+  {
+   "name": "Pastel Pink and Mint Silk-Thread Bangle Set",
+   "name_bn": "প্যাস্টেল পিংক ও মিন্ট সিল্ক-থ্রেড চুড়ি সেট",
+   "category": "bangle",
+   "description": "A soft pastel pairing for a light, elegant party look. Sold as a set.",
+   "price": 380,
+   "stock": 12,
+   "image_url": "/images/bangle-3.jpg"
+  },
+  {
+   "name": "Red and Gold Bridal Silk-Thread Bangle Set",
+   "name_bn": "লাল ও সোনালি বিয়ের সিল্ক-থ্রেড চুড়ি সেট",
+   "category": "bangle",
+   "description": "A bridal red-and-gold set finished with detailed kundan work.",
+   "price": 650,
+   "old_price": 750,
+   "stock": 8,
+   "is_new": true,
+   "image_url": "/images/bangle-5.jpg"
+  },
+  {
+   "name": "Black Silk-Thread Bangle Set",
+   "name_bn": "কালো সিল্ক-থ্রেড চুড়ি সেট",
+   "category": "bangle",
+   "description": "Black silk-thread bangles with pearl and mirror detailing. Sold as a set. (Sample price, edit in admin.)",
+   "price": 420,
+   "stock": 10,
+   "image_url": "/images/bangle-4.jpg"
+  },
+  {
+   "name": "Purple Mirror-Work Bangle Set",
+   "name_bn": "পার্পল মিরর-ওয়ার্ক চুড়ি সেট",
+   "category": "bangle",
+   "description": "Purple silk-thread bangles with mirror work and silver beads. Sold as a set. (Sample price, edit in admin.)",
+   "price": 480,
+   "stock": 6,
+   "image_url": "/images/bangle-1.jpg"
+  }
+ ],
+ "coupons": [
+  {
+   "code": "SN10",
+   "percent": 10,
+   "min_order": 0,
+   "active": true
+  }
+ ],
+ "settings": {
+  "theme_color": "#a8741f",
+  "logo_url": "/images/logo.png",
+  "hero_1": "/images/campaign-black-saree.jpg",
+  "hero_2": "/images/campaign-green-saree.jpg",
+  "hero_3": "/images/campaign-red-saree.jpg",
+  "hero_sale": "/images/bangle-extra.jpg",
+  "shop_name": "Sharee Niketan",
+  "whatsapp": "8801700000000",
+  "announcement": "Winter collection sale is on",
+  "free_delivery_min": "5000",
+  "delivery_fee": "100"
+ }
+}

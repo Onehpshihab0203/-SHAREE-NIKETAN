@@ -1,37 +1,44 @@
-# Sharee Niketan: Website + Admin Panel
+# Sharee Niketan: React + Node.js + MongoDB
 
-## Files
-- `index.html`: the whole website (shop + admin panel at `#/admin`)
-- `images/`: your product photos, slider photos, logo and WhatsApp icon (keep this folder next to `index.html`)
-- `schema.sql`: database tables, security rules and image storage for Supabase
+Shop for sarees and handmade silk-thread bangles, with an admin panel.
+Anything you change in the admin (products, price, stock, photos, orders, coupons, colours) is saved in MongoDB and shows on the live shop straight away.
 
-## Which database? Supabase (free)
-PostgreSQL database + admin login + image storage in one place. The free plan is enough for a shop like this.
+```
+client/   React (Vite) storefront and admin panel
+server/   Node.js + Express API (MongoDB via Mongoose, JWT admin login)
+api/      Vercel entry point for the API
+```
 
-## Try it right now (demo mode)
-Open `index.html` in a browser. Click **Admin Login** in the footer, password is given to you privately (it is not stored in the code).
-Demo data is saved only in your own browser, so it is for testing. Sample orders are included so the dashboard has something to show; use "Clear sample orders & stats" in the admin to remove them.
+## 1. MongoDB Atlas (free database)
+1. Create an account at https://www.mongodb.com/cloud/atlas and a free **M0** cluster.
+2. **Database Access** → Add user (username + password). Write the password down.
+3. **Network Access** → Add IP address → **Allow access from anywhere** (0.0.0.0/0). Needed for Vercel.
+4. **Connect** → Drivers → copy the connection string. Put the database name in it:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/sharee-niketan?retryWrites=true&w=majority`
 
-## Go live with a real database
-1. Create a free project at supabase.com.
-2. SQL Editor > New query > paste all of `schema.sql` > Run.
-3. Authentication > Users > Add user: your admin email + password (turn on "Auto confirm").
-4. Project Settings > API: copy the **Project URL** and the **anon public key**.
-5. In `index.html`, find `CONFIG` near the bottom and paste them:
-   ```js
-   SUPABASE_URL: 'https://xxxx.supabase.co',
-   SUPABASE_ANON_KEY: 'eyJ...',
-   ```
-6. Host the whole folder (index.html + images) for free: Netlify Drop (drag the folder), Vercel, or Cloudflare Pages.
+The first time the server starts it creates the collections and adds the 9 sample products, coupon `SN10` and default settings.
 
-## What you can do in the admin panel
-- **Products**: add, edit, delete, upload photos, change price and stock (+/−), quick −10% / −20% / Reset discount, show/hide, New and Trending badges, new categories
-- **Orders**: see customer, items, payment, and set status (new, confirmed, shipped, delivered, cancelled)
-- **Coupons**: create codes (e.g. SN10), percent, minimum order, on/off
-- **Dashboard**: revenue, orders, new customers, trend chart, sales funnel, product ranking, orders by hour, payment methods, insights
-- **Settings**: page logo, theme color, home page slider photos (3 arch photos + sale slide photo), shop name, WhatsApp number, top announcement, sale countdown end, free-delivery limit and fee
+## 2. Run on your computer
+```
+cp .env.example .env      # fill in the four values
+npm install
+npm run build
+npm start                 # http://localhost:3000   (admin: footer, "Admin Login")
+```
+For development: `npm run dev:server` and, in another terminal, `npm run dev:client`.
+
+## 3. Put it live on Vercel
+1. vercel.com → Add New → Project → import this repo, branch `react-node-mongodb`.
+2. Leave the framework as **Other**. The build settings come from `vercel.json`.
+3. Settings → Environment Variables (Production):
+   - `MONGODB_URI`  your Atlas connection string
+   - `JWT_SECRET`   a long random string
+   - `ADMIN_EMAIL`  the email you will log in with
+   - `ADMIN_PASSWORD`  a strong password (kept on the server only, never in the code)
+4. Deploy. Open the site, scroll to the footer, click **Admin Login**.
 
 ## Notes
-- The shop has English/বাংলা toggle. Add a Bangla name to each product for the Bangla view.
-- Orders reduce stock automatically.
-- For real bKash/Nagad payments you would later add a payment gateway; right now these are recorded as the chosen payment method (confirm by phone).
+- Product photos are compressed in the browser and stored in MongoDB (fine for a small shop; 9 to 100 products).
+- Stock is reduced atomically when an order is placed and returned if the order is cancelled.
+- Prices are always taken from the database at checkout, never from the browser.
+- `npm test` runs offline checks of login and route protection (no database needed).
