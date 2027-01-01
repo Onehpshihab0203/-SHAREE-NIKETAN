@@ -23,7 +23,7 @@ export default function Admin() {
       <button onClick={() => { location.hash = ''; }}>← View shop</button>
       <button onClick={() => { api.logout(); location.hash = ''; }}>Logout</button>
     </aside>
-    <div className="main"><Tab S={S} setS={setS} /></div>
+    <div className="main fx" key={tab}><Tab S={S} setS={setS} /></div>
   </div>;
 }
 

@@ -78,7 +78,7 @@ export default function Shop() {
   const go = (id) => e => { e.preventDefault(); setNavOpen(false); if (id === 'offers') setSlide(1); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
   const row = marq.map((x, i) => <span key={i}>{x}</span>);
 
-  return <div id="shop">
+  return <div id="shop" key={lang} className="fx">
     <div className="marq"><div>{row}{row}{row}{row}</div></div>
     <header><div className="wrap hd">
       <a className="logo" href="#">{S.logo_url ? <img src={S.logo_url} alt="" /> : <i>S</i>}<span>{nm}</span></a>
@@ -87,7 +87,7 @@ export default function Shop() {
       </nav>
       <div className="right">
         <button className="pill" onClick={() => { setCat('all'); document.getElementById('collection').scrollIntoView({ behavior: 'smooth' }); toast(t('wishlist') + ': ' + wl.length); }}>{t('wishlist')} ({wl.length})</button>
-        <button className="pill fill" onClick={() => setDrawer(true)}>{t('cart')}<span className="cartn">{cart.reduce((s, c) => s + c.qty, 0)}</span></button>
+        <button className="pill fill" onClick={() => setDrawer(true)}>{t('cart')}<span className="cartn bump" key={cart.reduce((s, c) => s + c.qty, 0)}>{cart.reduce((s, c) => s + c.qty, 0)}</span></button>
         <button className="pill" onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}>{lang === 'en' ? 'বাংলা' : 'English'}</button>
         <button className="burger" onClick={() => setNavOpen(!navOpen)} aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
       </div>

@@ -364,3 +364,48 @@ footer{background:var(--maroon-d);color:#f6e8c4}
 .sdots .dt{background:#e3c982}
 header,.drawer,.modal{background:#fffdf6}
 .how{background:#fbf1d6}.trust .ic{background:#fbf1d6;color:var(--maroon-d)}.ins .c{background:#fff8e6}.admlink{color:var(--maroon-d)}
+
+/* ===== v5: fully borderless + motion (same feel as the earlier project: pulsing logo loader, rise-in, ticker) ===== */
+*,*::before,*::after{border:0!important;outline:0}
+:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--maroon) 35%,transparent)!important}
+td,th{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--maroon) 8%,transparent)}
+.tl .ln{border:0}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+@keyframes floaty{50%{transform:translateY(-3px)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes bump{40%{transform:scale(1.45)}}
+@keyframes ringp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--maroon) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.loader{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,var(--maroon),var(--maroon-d));display:grid;place-items:center;text-align:center;color:#fff;transition:opacity .6s,visibility .6s}
+.loader.off{opacity:0;visibility:hidden}
+.loader img{width:140px;height:140px;border-radius:50%;object-fit:cover;background:#fff;animation:pulse 2s ease-in-out infinite,rise .9s both;box-shadow:0 0 0 8px #ffffff22,0 0 50px #fff5}
+.loader p{margin-top:20px;letter-spacing:.14em;font-weight:700;animation:rise 1.1s both}
+.loader .bar{width:170px;height:4px;background:#ffffff33;border-radius:4px;margin:16px auto 0;overflow:hidden}.loader .bar i{display:block;width:40%;height:100%;background:#fff;border-radius:4px;animation:load 1.2s ease-in-out infinite}
+.logo img,.logo i,.side .who i{border-radius:50%;object-fit:cover;position:relative;overflow:hidden;animation:floaty 3.5s ease-in-out infinite,ringp 2.6s ease-out infinite;transition:transform .5s}
+.logo:hover img,.logo:hover i{transform:rotate(360deg) scale(1.08)}
+.logo img::after{content:""}
+.logo{position:relative;overflow:hidden}
+.logo::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:shine 5s ease-in-out infinite;pointer-events:none}
+.card{animation:rise .6s both}
+.grid .card:nth-child(2){animation-delay:.07s}.grid .card:nth-child(3){animation-delay:.14s}.grid .card:nth-child(4){animation-delay:.21s}.grid .card:nth-child(5){animation-delay:.28s}.grid .card:nth-child(n+6){animation-delay:.33s}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px)}
+.card .im img{transition:transform .7s}.card:hover .im img{transform:scale(1.07)}
+.slide.on .eos>*,.slide.on .sale-in>*{animation:rise .8s both}
+.slide.on .eos>*:nth-child(2){animation-delay:.08s}.slide.on .eos>*:nth-child(3){animation-delay:.16s}.slide.on .eos>*:nth-child(4){animation-delay:.24s}.slide.on .eos>*:nth-child(5){animation-delay:.34s}.slide.on .eos>*:nth-child(6){animation-delay:.44s}
+.slide.on .arches .a{animation:pop .9s both}.slide.on .arches .a:nth-child(2){animation-delay:.15s}.slide.on .arches .a:nth-child(3){animation-delay:.3s}
+.slide.on .arch2{animation:pop 1s .2s both}
+.cartn.bump{animation:bump .4s}
+.modal{animation:pop .35s both}.ov.on{animation:fd .25s both}
+.drawer{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fx{animation:rise .45s both}
+.btn,.pill,.chip,.chips button{transition:transform .2s,box-shadow .2s,background .25s}.btn:hover,.pill:hover{transform:translateY(-2px)}.btn:active,.pill:active{transform:scale(.96)}
+.sbar i{transition:width .6s}
+.stat4 .c,.panel,.ocard{animation:rise .5s both}
+.tl .s.c i{animation:ringp 1.8s ease-out infinite}
+.sec-h h2,.how h2{animation:rise .7s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.logo::after{display:none}
+.logo img,.logo i{width:44px;height:44px;flex:none;border-radius:50%!important;background:#fff}
+.side .who i img{border-radius:50%}
