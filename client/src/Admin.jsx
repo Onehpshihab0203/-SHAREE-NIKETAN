@@ -227,7 +227,6 @@ function Coupons() {
 }
 
 /* ---------- Settings ---------- */
-const SWATCH = ['#a8741f', '#8a1538', '#1f6f4a', '#0f6b73', '#1f3a6e', '#5b2a86', '#6b3f1d'];
 function Settings({ S, setS }) {
   const [f, setF] = useState(null), [pw, setPw] = useState('');
   useEffect(() => { api.settings().then(setF).catch(() => {}); }, []);
@@ -245,8 +244,7 @@ function Settings({ S, setS }) {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}><div><label>Delivery fee (৳)</label><input type="number" value={f.delivery_fee || ''} onChange={e => set('delivery_fee', e.target.value)} /></div><div><label>Free delivery over (৳)</label><input type="number" value={f.free_delivery_min || ''} onChange={e => set('free_delivery_min', e.target.value)} /></div></div>
       <label>Sale ends</label><input type="datetime-local" value={f.sale_end ? new Date(new Date(f.sale_end) - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ''} onChange={e => e.target.value && set('sale_end', new Date(e.target.value).toISOString())} />
     </div>
-    <div className="panel f2"><h3>Look</h3><label>Theme colour</label>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>{SWATCH.map(c => <button key={c} onClick={() => set('theme_color', c)} style={{ width: 34, height: 34, borderRadius: '50%', background: c, boxShadow: f.theme_color === c ? '0 0 0 3px #fff, 0 0 0 5px ' + c : 'none' }} />)}<input type="color" style={{ width: 44, padding: 2 }} value={f.theme_color || '#a8741f'} onChange={e => set('theme_color', e.target.value)} /></div>
+    <div className="panel f2"><h3>Look</h3><p>Colours are locked: dusk sky, brown and deep magenta.</p>
       <Img k="logo_url" label="Page logo" /><Img k="hero_1" label="Hero photo 1" /><Img k="hero_2" label="Hero photo 2 (centre)" /><Img k="hero_3" label="Hero photo 3" /><Img k="hero_sale" label="Sale slide photo" />
     </div>
     <button className="btn" onClick={save}>Save settings</button>

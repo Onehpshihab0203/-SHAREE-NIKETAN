@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { api } from './api.js';
 import { I } from './i18n.js';
-import { tk, ls, lset, discPct, applyTheme, ph, img, toast } from './util.jsx';
+import { tk, ls, lset, discPct, ph, img, toast } from './util.jsx';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const catName = (c, lang) => ({ saree: { en: 'Sarees', bn: 'শাড়ি' }, bangle: { en: 'Bangles', bn: 'চুড়ি' } }[c]?.[lang]) || c.charAt(0).toUpperCase() + c.slice(1);
 
@@ -22,7 +26,25 @@ export default function Shop() {
     catch (e) { setErr(e.message); }
   }, []);
   useEffect(() => { load(); }, [load]);
-  useEffect(() => { applyTheme(S.theme_color); }, [S.theme_color]);
+  // night -> day: scrolling the page scrubs the sky colour
+  useEffect(() => {
+    const root = document.documentElement, mix = gsap.utils.interpolate(['#1b1d45', '#6a6fb5', '#e8edf8']);
+    const ink = gsap.utils.interpolate(['#eef1fb', '#4a2f22']);
+    const paint = t => {
+      root.style.setProperty('--sky', mix(t));
+      root.style.setProperty('--ink', ink(gsap.utils.clamp(0, 1, (t - 0.55) / 0.2)));
+      const st = document.querySelector('#shop .stars'); if (st) st.style.opacity = String(Math.max(0, 1 - t * 1.6));
+    };
+    paint(0);
+    const ctx = gsap.context(() => {
+      const p = { t: 0 };
+      gsap.to(p, { t: 1, ease: 'none', onUpdate: () => paint(p.t), scrollTrigger: { trigger: '#shop', start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+      gsap.utils.toArray('#shop .sec-h, #shop .craft > div, #shop .step, #shop .icards > div, #shop .trust > div').forEach(el =>
+        gsap.from(el, { y: 32, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } }));
+    });
+    const refresh = setTimeout(() => ScrollTrigger.refresh(), 800);
+    return () => { clearTimeout(refresh); ctx.revert(); root.style.removeProperty('--sky'); root.style.removeProperty('--ink'); };
+  }, [lang, P.length]);
   useEffect(() => { document.documentElement.lang = lang; document.body.classList.toggle('bn', lang === 'bn'); lset('sn_lang', lang); }, [lang]);
   useEffect(() => { const nm = S.shop_name || 'Sharee Niketan'; document.title = nm; document.getElementById('fav').href = S.logo_url || 'data:,'; }, [S.shop_name, S.logo_url]);
   useEffect(() => { lset('sn_cart', cart); }, [cart]); useEffect(() => { lset('sn_wl', wl); }, [wl]);
@@ -78,7 +100,7 @@ export default function Shop() {
   const go = (id) => e => { e.preventDefault(); setNavOpen(false); if (id === 'offers') setSlide(1); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
   const row = marq.map((x, i) => <span key={i}>{x}</span>);
 
-  return <div id="shop" key={lang} className="fx">
+  return <div id="shop" key={lang} className="fx"><div className="stars" />
     <div className="marq"><div>{row}{row}{row}{row}</div></div>
     <header><div className="wrap hd">
       <a className="logo" href="#">{S.logo_url ? <img src={S.logo_url} alt="" /> : <i>S</i>}<span>{nm}</span></a>
@@ -93,9 +115,9 @@ export default function Shop() {
       </div>
     </div></header>
 
-    {err && <p style={{ padding: 20, textAlign: 'center', color: '#b00' }}>Could not load the shop: {err}</p>}
+    {err && <p className="err">Could not load the shop: {err}</p>}
 
-    <section id="home" style={{ padding: '0 20px', maxWidth: 1900, margin: '0 auto' }}>
+    <section id="home" className="wrap" style={{ paddingTop: 0, paddingBottom: 0 }}>
       <div className="slides" id="offers" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         <div className={'slide' + (slide === 0 ? ' on' : '')}><div className="eos">
           <i className="dm" />
@@ -111,7 +133,7 @@ export default function Shop() {
             <div className="big"><span>{mx || 10}</span><small>%</small></div><div className="off">OFF</div><div className="sl">SALE</div>
             <p className="ssub">{t('saleSub')}</p>
             <div className="cd">{left ? [[0, 'days'], [1, 'hours'], [2, 'min'], [3, 'sec']].map(([i, k]) => <div key={k}><b>{String(cd[i]).padStart(2, '0')}</b><small>{t(k)}</small></div>) : <b>{t('ended')}</b>}</div>
-            <div className="cprow">{cp && <span className="coupon">{t('couponLine').replace('{c}', cp.code).replace('{p}', cp.percent)}</span>}<a href="#collection" className="btn" style={{ textDecoration: 'none' }} onClick={go('collection')}>{t('shopSale')}</a></div>
+            <div className="cprow">{cp && <span className="coupon">{t('couponLine').replace('{c}', cp.code).replace('{p}', cp.percent)}</span>}<a href="#collection" className="btn" onClick={go('collection')}>{t('shopSale')}</a></div>
           </div>
           <div className="arch2"><img alt="" src={S.hero_sale || (sp ? img(sp) : ph('x', 'bangle'))} /></div>
         </div></div></div>
@@ -127,12 +149,12 @@ export default function Shop() {
 
     <section className="wrap" id="collection">
       <div className="sec-h"><h2>{t('collectionH')}</h2>
-        <div className="tools"><input style={{ width: 200, borderRadius: 999 }} placeholder={t('search')} value={q} onChange={e => setQ(e.target.value)} />
+        <div className="tools"><input placeholder={t('search')} value={q} onChange={e => setQ(e.target.value)} />
           <select value={sort} onChange={e => setSort(e.target.value)}><option value="new">{t('nw')}</option><option value="pl">{t('pl')}</option><option value="ph">{t('ph')}</option></select></div></div>
       <div className="chips">{cats.map(c => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c === 'all' ? t('all') : catName(c, lang)}</button>)}</div>
-      {!list.length ? <p style={{ padding: 30, color: 'var(--mute)' }}>{t('noItems')}</p> : groups.map(g => <div key={g}>
-        <h3 className="serif" style={{ fontSize: 26, color: 'var(--maroon-d)', margin: '22px 0 4px' }}>{catName(g, lang)}</h3>
-        <div className="grid" style={{ marginTop: 16 }}>{list.filter(p => p.category === g).map(p => {
+      {!list.length ? <p>{t('noItems')}</p> : groups.map(g => <div key={g}>
+        <h3 className="serif">{catName(g, lang)}</h3>
+        <div className="grid">{list.filter(p => p.category === g).map(p => {
           const d = discPct(p), low = p.stock > 0 && p.stock <= 3;
           return <div className="card" key={p.id}><div className="im" onClick={() => open(p)}><img src={img(p)} loading="lazy" alt={p.name} />
             <div className="tags">{d ? <span className="tag">{d}% {t('off')}</span> : null}{p.is_new && <span className="tag new">{t('new')}</span>}{p.is_trending && <span className="tag tr">{t('trending')}</span>}</div>
@@ -146,12 +168,12 @@ export default function Shop() {
     <section className="wrap craft" id="showcase">
       <div className="big"><img alt="" src={craft ? img(craft) : ph('x', 'saree')} /></div>
       <div><div className="script2">{t('madeLove')}</div><h2>{t('craftH')}</h2>
-        <p style={{ color: 'var(--mute)', margin: '6px 0 18px' }}>{craft ? pName(craft) : ''}</p>
-        <p style={{ marginBottom: 18 }}>{t('craftTxt')}</p><a href="#collection" className="btn" style={{ textDecoration: 'none' }} onClick={go('collection')}>{t('viewMore')}</a></div>
+        <p>{craft ? pName(craft) : ''}</p>
+        <p>{t('craftTxt')}</p><a href="#collection" className="btn" onClick={go('collection')}>{t('viewMore')}</a></div>
     </section>
 
     <section className="how" id="how"><div className="wrap"><h2>{t('howH')}</h2>
-      <div className="steps">{[1, 2, 3, 4].map(n => <div className="step" key={n}><i>{n}</i><b>{t('s' + n)}</b><p style={{ color: 'var(--mute)', fontSize: 14 }}>{t('s' + n + 't')}</p></div>)}</div></div></section>
+      <div className="steps">{[1, 2, 3, 4].map(n => <div className="step" key={n}><i>{n}</i><b>{t('s' + n)}</b><p>{t('s' + n + 't')}</p></div>)}</div></div></section>
 
     <section className="info" id="info"><div className="wrap"><h2>{t('infoH')}</h2>
       <div className="icards">
@@ -175,41 +197,41 @@ export default function Shop() {
     <div className={'ov' + (view ? ' on' : '')} onClick={e => e.target === e.currentTarget && setView(null)}><div className="modal"><button className="x" onClick={() => setView(null)}>×</button>
       {view && (() => { const p = P.find(x => x.id === view.id) || view, d = discPct(p); return <div className="pm"><div className="im"><img src={img(p)} alt="" /></div><div>
         {d ? <><span className="tag">{d}% {t('off')}</span> </> : null}{p.is_new && <span className="tag new">{t('new')}</span>}
-        <h2>{pName(p)}</h2><div className="pr" style={{ fontSize: 28 }}>{tk(p.price)}{d ? <s>{tk(p.old_price)}</s> : null}</div>
-        <p style={{ color: 'var(--mute)', margin: '10px 0' }}>{p.description}</p><p><b>{p.stock > 0 ? t('inStock') + ' (' + p.stock + ')' : t('soldout')}</b></p>
+        <h2>{pName(p)}</h2><div className="pr">{tk(p.price)}{d ? <s>{tk(p.old_price)}</s> : null}</div>
+        <p>{p.description}</p><p><b>{p.stock > 0 ? t('inStock') + ' (' + p.stock + ')' : t('soldout')}</b></p>
         <div className="btns"><button className="btn" disabled={p.stock < 1} onClick={() => add(p.id)}>{t('add')}</button><button className="btn ghost" onClick={() => toggleWl(p.id)}>{wl.includes(p.id) ? t('inWl') : t('addWl')}</button>
           <a className="btn wa" target="_blank" rel="noreferrer" href={`https://wa.me/${S.whatsapp}?text=${encodeURIComponent('Hello, I am interested in: ' + p.name + ' (' + tk(p.price) + ')')}`}><img className="wai" src="/images/whatsapp.png" alt="" />{t('ask')}</a></div></div></div>; })()}
     </div></div>
 
     {/* cart */}
-    <div className={'drawer' + (drawer ? ' on' : '')}><div className="h"><h3 className="serif">{t('yourCart')}</h3><button className="x" style={{ position: 'static' }} onClick={() => setDrawer(false)}>×</button></div>
-      <div className="b">{lines.length ? lines.map(l => <div className="ci" key={l.p.id}><img src={img(l.p)} alt="" /><div><b style={{ fontSize: 14 }}>{pName(l.p)}</b><br /><span className="pr" style={{ fontSize: 15 }}>{tk(l.p.price)}</span>
+    <div className={'drawer' + (drawer ? ' on' : '')}><div className="h"><h3 className="serif">{t('yourCart')}</h3><button className="x" onClick={() => setDrawer(false)}>×</button></div>
+      <div className="b">{lines.length ? lines.map(l => <div className="ci" key={l.p.id}><img src={img(l.p)} alt="" /><div><b>{pName(l.p)}</b><br /><span className="pr">{tk(l.p.price)}</span>
         <div className="qty"><button onClick={() => qty(l.p.id, -1)}>−</button><b>{l.qty}</b><button onClick={() => qty(l.p.id, 1)}>+</button></div></div>
-        <button style={{ background: 'none', fontSize: 20, color: 'var(--mute)' }} onClick={() => setCart(cart.filter(c => c.id !== l.p.id))}>×</button></div>) : <p style={{ color: 'var(--mute)', padding: '20px 0' }}>{t('empty')}</p>}</div>
+        <button className="x0" onClick={() => setCart(cart.filter(c => c.id !== l.p.id))}>×</button></div>) : <p>{t('empty')}</p>}</div>
       {lines.length > 0 && <div className="f"><div className="row"><span>{t('subtotal')}</span><b>{tk(T.sub)}</b></div><div className="row"><span>{t('delivery')}</span><b>{T.del ? tk(T.del) : t('free')}</b></div>
-        <button className="btn" style={{ width: '100%', marginTop: 10 }} onClick={() => { setDrawer(false); setCo(true); }}>{t('checkout')}</button></div>}
+        <button className="btn" style={{ width: '100%' }} onClick={() => { setDrawer(false); setCo(true); }}>{t('checkout')}</button></div>}
     </div>
 
     {/* checkout */}
     <div className={'ov' + (co ? ' on' : '')}><div className="modal s"><button className="x" onClick={() => setCo(false)}>×</button>
-      <h3 className="serif" style={{ color: 'var(--maroon)', marginBottom: 6 }}>{t('checkout')}</h3>
-      <div>{lines.map(l => <div className="row" style={{ fontSize: 14 }} key={l.p.id}><span>{l.qty}× {pName(l.p)}</span><span>{tk(l.p.price * l.qty)}</span></div>)}
-        {T.disc > 0 && <div className="row" style={{ color: 'var(--ok)' }}><span>{t('discount')} ({coupon.code})</span><span>−{tk(T.disc)}</span></div>}
+      <h3 className="serif">{t('checkout')}</h3>
+      <div>{lines.map(l => <div className="row" key={l.p.id}><span>{l.qty}× {pName(l.p)}</span><span>{tk(l.p.price * l.qty)}</span></div>)}
+        {T.disc > 0 && <div className="row"><span>{t('discount')} ({coupon.code})</span><span>−{tk(T.disc)}</span></div>}
         <div className="row"><span>{t('delivery')}</span><span>{T.del ? tk(T.del) : t('free')}</span></div><div className="row t"><span>{t('total')}</span><span>{tk(T.total)}</span></div></div>
-      <div style={{ display: 'flex', gap: 8, marginTop: 10 }}><input placeholder="COUPON CODE" value={cpIn} onChange={e => setCpIn(e.target.value)} /><button className="btn sm" onClick={applyCoupon}>{t('apply')}</button></div>
+      <div className="cprow"><input placeholder="COUPON CODE" value={cpIn} onChange={e => setCpIn(e.target.value)} /><button className="btn sm" data-manual data-state={coupon ? 'ok' : undefined} onClick={applyCoupon}>{t('apply')}</button></div>
       <div className="err">{cpMsg}</div>
       <div className="f2"><input placeholder={t('name')} value={f.name} onChange={e => setF({ ...f, name: e.target.value })} /><input placeholder={t('phone')} value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} />
         <textarea rows="2" placeholder={t('address')} value={f.addr} onChange={e => setF({ ...f, addr: e.target.value })} />
         <select value={f.pay} onChange={e => setF({ ...f, pay: e.target.value })}><option value="COD">Cash on Delivery</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div>
       <div className="err">{coErr}</div>
-      <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={place}>{t('confirm')}</button>
+      <button className="btn" data-manual style={{ width: '100%' }} disabled={busy} onClick={place}>{t('confirm')}</button>
     </div></div>
 
     {/* success */}
     <div className={'ov' + (ok ? ' on' : '')}><div className="modal s" style={{ textAlign: 'center' }}><button className="x" onClick={() => setOk(null)}>×</button>
-      <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="var(--maroon)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.7 2.7L16 9.5" /></svg>
-      <h3 className="serif" style={{ color: 'var(--maroon)' }}>{t('thanks')}</h3><p style={{ margin: '8px 0' }}>Order: <b>{ok?.no}</b></p><p style={{ color: 'var(--mute)' }}>{t('okTxt')}</p><br />
-      <a className="btn wa" href={ok?.wa} target="_blank" rel="noreferrer" style={{ textDecoration: 'none', display: 'block', marginBottom: 8 }}><img className="wai" src="/images/whatsapp.png" alt="" /><span>{t('sendWa')}</span></a>
+      <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="var(--magenta)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.7 2.7L16 9.5" /></svg>
+      <h3 className="serif">{t('thanks')}</h3><p style={{ margin: '8px 0' }}>Order: <b>{ok?.no}</b></p><p style={{ color: 'var(--mute)' }}>{t('okTxt')}</p><br />
+      <a className="btn wa" href={ok?.wa} target="_blank" rel="noreferrer"><img className="wai" src="/images/whatsapp.png" alt="" /><span>{t('sendWa')}</span></a>
       <button className="btn ghost" style={{ width: '100%' }} onClick={() => setOk(null)}>{t('close')}</button></div></div>
 
     {login && <LoginModal onClose={() => setLogin(false)} />}
@@ -220,8 +242,8 @@ function LoginModal({ onClose }) {
   const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false);
   const go = async () => { setBusy(true); setErr(''); try { await api.login(email, pw); location.hash = '#/admin'; onClose(); } catch (e) { setErr(e.message); } setBusy(false); };
   return <div className="ov on"><div className="modal s"><button className="x" onClick={onClose}>×</button>
-    <h3 className="serif" style={{ color: 'var(--maroon)', marginBottom: 12 }}>Admin Login</h3>
+    <h3 className="serif">Admin Login</h3>
     <form className="f2" onSubmit={e => { e.preventDefault(); go(); }}><input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" /><input type="password" placeholder="Password" value={pw} onChange={e => setPw(e.target.value)} autoComplete="current-password" />
-      <div className="err">{err}</div><button className="btn" style={{ width: '100%' }} disabled={busy}>Login</button></form>
+      <div className="err">{err}</div><button className="btn" data-manual data-state={busy ? 'ok' : undefined} style={{ width: '100%' }} disabled={busy}>Login</button></form>
   </div></div>;
 }

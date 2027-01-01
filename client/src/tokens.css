@@ -1,0 +1,53 @@
+/* LOCKED design tokens: 3 colours, 2 fonts, 1 spacing scale, 3 text sizes */
+:root{
+  /* colours, 60-30-10 */
+  --sky:#1b1d45;          /* 60%  dusk sky (animated night -> day by GSAP) */
+  --sky-light:#eef1fb;    /* light tint of the sky, used for text on brown */
+  --brown:#4a2f22;        /* 30%  surfaces */
+  --magenta:#a0125f;      /* 10%  deep magenta, the "khoiri" button accent */
+  --ink:#eef1fb;          /* text on the sky; GSAP flips it to brown by day */
+  /* fonts */
+  --f-head:'Lato','Hind Siliguri',sans-serif;
+  --f-body:'Hind Siliguri','Lato',sans-serif;
+  /* text sizes: exactly 124 / 30 / 26 px at 1920px wide, scaled down smoothly on smaller screens */
+  --t-head:clamp(56px,6.458vw,124px);
+  --t-body:clamp(16px,1.5625vw,30px);
+  --t-label:clamp(14px,1.354vw,26px);
+  /* spacing scale (8px grid) */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px;
+  /* legacy names used by the admin stylesheet, mapped onto the palette */
+  --maroon:var(--magenta); --maroon-d:var(--brown);
+}
+html{background:var(--sky)}
+body{margin:0;font-family:var(--f-body);font-size:var(--t-body);line-height:1.5;background:var(--sky);color:var(--ink)}
+body.isadmin{background:var(--sky-light);color:var(--brown)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;transition:transform .15s,filter .15s,background .2s,box-shadow .2s}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* every button: hover, press, success */
+button:not(:disabled):hover,.btn:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:0 var(--s1) var(--s3) #0006}
+button:not(:disabled):active,.btn:active{transform:scale(.95);filter:brightness(.92);box-shadow:none}
+[data-state=ok]{background:var(--brown)!important;color:var(--sky-light)!important}
+[data-state=ok]::before{content:"\2713\00a0";font-weight:900}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:999;background:var(--brown);display:grid;place-items:center;text-align:center;color:var(--sky-light);transition:opacity .5s,visibility .5s}
+.loader.off{opacity:0;visibility:hidden}
+.loader img{width:140px;height:140px;border-radius:50%;object-fit:cover;background:#fff;animation:pulse 2s ease-in-out infinite,rise .9s both;box-shadow:0 0 0 var(--s1) #ffffff22}
+.loader p{font:900 var(--t-label) var(--f-head);letter-spacing:.3em;margin:var(--s3) 0 0}
+.loader .bar{width:170px;height:4px;background:#ffffff33;border-radius:4px;margin:var(--s2) auto 0;overflow:hidden}
+.loader .bar i{display:block;width:30%;height:100%;background:var(--magenta);border-radius:4px;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{to{transform:translateX(450%)}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--s3))}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes floaty{50%{transform:translateY(calc(var(--s1)*-1))}}
+@keyframes bump{40%{transform:scale(1.4)}}
+@keyframes ringp{to{box-shadow:0 0 0 var(--s2) transparent}}
+
+.toast{position:fixed;left:50%;bottom:var(--s4);transform:translate(-50%,var(--s3));background:var(--magenta);color:var(--sky-light);padding:var(--s2) var(--s3);border-radius:999px;font-size:var(--t-label);opacity:0;pointer-events:none;transition:.3s;z-index:1000}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+*{border:0!important;outline:0}
+:focus-visible{outline:2px solid var(--magenta)!important;outline-offset:2px}
